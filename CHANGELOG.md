@@ -32,6 +32,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- **Alliance Auth 6**: Bundle templates load CSS and JS with `{% static %}` and `{% sri_attrs %}` instead of `{% sri_static %}`, which django-sri 1.0 (required by Alliance Auth 6.0.0a2) no longer provides
+
 ## [1.0.0] - 2026-11-28
 
 > [!IMPORTANT]
