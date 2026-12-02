@@ -29,6 +29,7 @@ Section Order:
 ### Changed
 
 - **Permissions**: `GeneralManager.has_admin_access` is renamed to `has_full_access`, as in the app template. The API field `has_admin_access` of `user/`, permissions and behavior are unchanged.
+- Tests: the Alliance Auth 6 pre-release in the optional extra `tests-allianceauth-development` is raised to `>=6.0.0a2`
 
 <!-- Your changes go here -->
 
