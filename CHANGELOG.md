@@ -41,6 +41,10 @@ Section Order:
 
 - Frontend: aa-geuthur-react 2.0.0
 
+### Removed
+
+- Unused legacy bundles: `aa-fenrir.js`, `aa-fenrir.css` and the templates in `templates/aafenrir/bundles/`. React pages did not need them, and their `{% sri_static %}` fails under Alliance Auth 6 (django-sri 1.0).
+
 ## [1.0.0] - 2026-11-28
 
 > [!IMPORTANT]
