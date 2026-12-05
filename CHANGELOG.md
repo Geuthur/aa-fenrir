@@ -40,6 +40,7 @@ Section Order:
 ### Changed
 
 - Frontend: aa-geuthur-react 2.0.0
+- CI: non-blocking job "AA Migration" upgrades a MariaDB database from Alliance Auth 5 to Alliance Auth 6 and checks that the data is kept (`.github/scripts/aa6-migration-check.sh`, app-specific `aa6_migration_check.py`)
 
 ### Removed
 
