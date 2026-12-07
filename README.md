@@ -2,7 +2,7 @@
 
 # 🚚 AA Fenrir
 
-**Freight and courier service management for [Alliance Auth](https://gitlab.com/allianceauth/allianceauth).**
+**Freight delivery system for [Alliance Auth](https://gitlab.com/allianceauth/allianceauth).**
 Quote courier contracts, track them from your corporation's contracts and manage your routes in one place.
 
 [![Release](https://img.shields.io/pypi/v/aa-fenrir?label=release)](https://pypi.org/project/aa-fenrir/)

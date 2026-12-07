@@ -29,6 +29,7 @@ Section Order:
 ### Changed
 
 - README: new layout with feature table, step-by-step installation, permission and settings tables with current defaults and an update guide; the translation notes for developers moved to `CONTRIBUTING.md`
+- Package description: "Freight delivery system for Alliance Auth" instead of the template placeholder
 - **Permissions**: `GeneralManager.has_admin_access` is renamed to `has_full_access`, as in the app template. The API field `has_admin_access` of `user/`, permissions and behavior are unchanged.
 - CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release
 - CI: Python tests run on 3.12 to 3.14 (3.10 and 3.11 dropped) and also against MySQL 9.7
