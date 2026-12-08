@@ -28,6 +28,7 @@ Section Order:
 
 ### Changed
 
+- Requires Alliance Auth 5.5 or newer and django-eveonline-sde 2.0 or newer
 - README: new layout with feature table, step-by-step installation, permission and settings tables with current defaults and an update guide; the translation notes for developers moved to `CONTRIBUTING.md`
 - Package description: "Freight delivery system for Alliance Auth" instead of the template placeholder
 - **Permissions**: `GeneralManager.has_admin_access` is renamed to `has_full_access`, as in the app template. The API field `has_admin_access` of `user/`, permissions and behavior are unchanged.
