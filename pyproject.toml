@@ -6,7 +6,7 @@ requires = [
 
 [project]
 name = "aa-fenrir"
-description = "Here is your description"
+description = "Freight delivery system for Alliance Auth"
 readme = "README.md"
 license = { file = "LICENSE" }
 authors = [

@@ -16,6 +16,7 @@ and many more feel free to make a pull request.
   - [Branching and Pull Requests](#branching-and-pull-requests)
   - [Translation](#translation)
   - [Development](#development)
+    - [Frontend](#frontend)
     - [Licence](#licence)
     - [Code of Conduct](#code-of-conduct)
     - [Enviroment](#enviroment)
@@ -60,7 +61,22 @@ when the request is ready for review.
 
 This app supports full translation, with all translations managed on my [Weblate] instance. If you would like to contribute or improve an existing translation, please feel free to register and get started.
 
+The texts of the app live in the namespace `translation` (`frontend/i18n/<lng>/translation.json`). The shared frontend components (tables, modals, menu, loaders) come from the npm package [aa-geuthur-react](https://github.com/Geuthur/aa-geuthur-react); their texts live in the namespace `aa-geuthur-react`, the package bundles them and registers them with i18next itself, so the app neither copies nor loads them. Both are translated on Weblate, the package in its own component. Only `en` holds the English texts and is maintained by the scanner (`make react-translations`); the other languages contain only real translations, exactly as Weblate writes them, and a missing key falls back to English at runtime (`fallbackLng: "en"`).
+
 ## Development<a name="development"></a>
+
+### Frontend<a name="frontend"></a>
+
+The frontend is a React 19 SPA (TypeScript, Vite) in `frontend/`. Its shared base (tables, modals, loaders, menu, hooks, the `AuthBase` page layout, the API client and styles) comes from the npm package [aa-geuthur-react](https://github.com/Geuthur/aa-geuthur-react); the app extends it through props and wrappers and does not copy its files.
+
+| Command                        | Description                                                          |
+| :----------------------------- | :------------------------------------------------------------------- |
+| `make react-build`             | Type-checks and builds the frontend                                  |
+| `make react-test`              | Runs the frontend unit tests (Vitest)                                |
+| `make react-lint`              | Runs ESLint                                                          |
+| `make react-openapi`           | Exports the OpenAPI schema and generates the TypeScript types        |
+| `make react-translations`      | Scans the app texts into `frontend/i18n/<lng>/translation.json`      |
+| `make react-copy-translations` | Copies the i18n translations of the app to Django's static directory |
 
 ### Licence<a name="licence"></a>
 
