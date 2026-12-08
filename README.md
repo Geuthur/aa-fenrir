@@ -1,87 +1,107 @@
-# AA Fenrir.<a name="aa-fenrir"></a>
+<div align="center">
 
-> [!WARNING]
-> Before you create Models, etc remove the 0001_initial.py from migrations folder if you dont have created own one.
+# 🚚 AA Fenrir
 
-A Fenrir App that templating fenrir to fenrir
+**Freight delivery system for [Alliance Auth](https://gitlab.com/allianceauth/allianceauth).**
+Quote courier contracts, track them from your corporation's contracts and manage your routes in one place.
+
+[![Release](https://img.shields.io/pypi/v/aa-fenrir?label=release)](https://pypi.org/project/aa-fenrir/)
+[![Python](https://img.shields.io/pypi/pyversions/aa-fenrir)](https://pypi.org/project/aa-fenrir/)
+[![Django](https://img.shields.io/pypi/frameworkversions/django/aa-fenrir.svg?label=django)](https://pypi.org/project/aa-fenrir/)
+[![License](https://img.shields.io/github/license/geuthur/aa-fenrir)](LICENSE)
+<br>
+[![Checks](https://github.com/Geuthur/aa-fenrir/actions/workflows/autotester.yml/badge.svg)](https://github.com/Geuthur/aa-fenrir/actions/workflows/autotester.yml)
+[![pre-commit.ci status](https://results.pre-commit.ci/badge/github/Geuthur/aa-fenrir/master.svg)](https://results.pre-commit.ci/latest/github/Geuthur/aa-fenrir/master)
+[![Translation status](https://weblate.geuthur.de/widget/allianceauth/aa-fenrir/svg-badge.svg)](https://weblate.geuthur.de/engage/allianceauth/)
+
+[Features](#-features) · [Installation](#-installation) · [Permissions](#-permissions) · [Settings](#%EF%B8%8F-settings) · [Updating](#-updating) · [Translations](#-translations)
+
+</div>
 
 ______________________________________________________________________
 
-<!-- mdformat-toc start --slug=github --maxlevel=6 --minlevel=1 -->
+## ✨ Features
 
-- [AA Fenrir.](#aa-fenrir)
-  - [Features](#features)
-  - [Upcoming](#upcoming)
-  - [Installation](#installation)
-    - [Step 1 - Install the Package](#step-1---install-the-package)
-    - [Step 2 - Configure Alliance Auth](#step-2---configure-alliance-auth)
-    - [Step 3 - Add the Scheduled Tasks](#step-3---add-the-scheduled-tasks)
-    - [Step 3.1 - (Optional) Add own Logger File](#step-31---optional-add-own-logger-file)
-    - [Step 4 - Migrate & Preload EVE SDE Data](#step-4---migrate--preload-eve-sde-data)
-    - [Step 4.1 - Migrate App and collect static](#step-41---migrate-app-and-collect-static)
-    - [Step 5 - Setting up Permissions](#step-5---setting-up-permissions)
-    - [Step 6 - (Optional) Setting up Compatibilies](#step-6---optional-setting-up-compatibilies)
-  - [Frontend](#frontend)
-  - [Translations](#translations)
-  - [Contributing](#contributing)
+|     | Area                | What you get                                                                                                                                  |
+| :-: | :------------------ | :-------------------------------------------------------------------------------------------------------------------------------------------- |
+| 🧮  | **Calculator**      | Freight quote from volume and collateral for a saved route or any two configured systems, with an itemized breakdown                          |
+| 📦  | **Contracts Queue** | Courier contracts of the added corporations, synced from ESI, with status filter, search and totals for pending contracts, volume and rewards |
+| 🛣️  | **Route Admin**     | Create, edit and delete route presets (fees, limits, service type) and the solar systems available for quotes, plus cyno waypoints per route  |
+| 🏢  | **Administration**  | Sync status of every contract handler (corporation), manual update and removal of a handler                                                   |
 
-<!-- mdformat-toc end -->
+**Everywhere**
 
-## Features<a name="features"></a>
+- 📋 Paste cargo copied from the EVE client into the calculator to fill in volume and collateral
+- ⛽ Fuel estimate for jump freighters, rush surcharge (+35 %) and alliance subsidy (-12 %) in the quote
+- 🧾 Step-by-step contract assistant with copy buttons for the in-game contract
+- ⭐ Up to 5 favorite routes as quick-select buttons
+- 🔔 Notifications for new and changed contracts, switchable per user
+- 🌍 Translated into several languages via Weblate
 
-- Fenrir
-  - Copy & Paste
+## 📦 Installation
 
-## Upcoming<a name="upcoming"></a>
+> [!IMPORTANT]
+> **Requirements:** Alliance Auth **5.5** or newer, Python 3.12 to 3.14.
+> AA Fenrir uses [django-eveonline-sde](https://pypi.org/project/django-eveonline-sde/) for EVE static data; it is installed automatically.
 
-- Crazy Shit incoming.
+### 1. Install the package
 
-## Installation<a name="installation"></a>
-
-> [!NOTE]
-> AA Fenrir needs at least Alliance Auth v5
-> Please make sure to update your Alliance Auth before you install this APP
-
-### Step 1 - Install the Package<a name="step-1---install-the-package"></a>
-
-Make sure you're in your virtual environment (venv) of your Alliance Auth then install the pakage.
+Activate the virtual environment of your Alliance Auth, then:
 
 ```shell
 pip install aa-fenrir
 ```
 
-### Step 2 - Configure Alliance Auth<a name="step-2---configure-alliance-auth"></a>
-
-Configure your Alliance Auth settings (`local.py`) as follows:
+### 2. Add the apps to `local.py`
 
 ```python
-INSTALLED_APPS = [
-    # other apps
-    "eve_sde",  # only if it not already existing
+INSTALLED_APPS += [
+    "eve_sde",  # skip if already installed
     "aafenrir",
-    # other apps?
 ]
 
-# This line is right below the `INSTALLED_APPS` list, if not already exist!
+# Required by eve_sde, skip if already present
 INSTALLED_APPS = ["modeltranslation"] + INSTALLED_APPS
 ```
 
-### Step 3 - Add the Scheduled Tasks<a name="step-3---add-the-scheduled-tasks"></a>
-
-To set up the Scheduled Tasks add following code to your `local.py`
+### 3. Add the scheduled tasks to `local.py`
 
 ```python
 if "aafenrir" in INSTALLED_APPS:
-    CELERYBEAT_SCHEDULE["AA Fenrir :: Test Task"] = {
+    CELERYBEAT_SCHEDULE["AA Fenrir :: Update Freight Contracts"] = {
         "task": "aafenrir.tasks.aafenrir_task",
-        "schedule": crontab(minute=0, hour="*/1"),
+        "schedule": crontab(minute=0, hour="*/1"),  # every hour
+    }
+
+# Skip if you already have it
+if "eve_sde" in INSTALLED_APPS:
+    CELERYBEAT_SCHEDULE["EVE SDE :: Check for SDE Updates"] = {
+        "task": "eve_sde.tasks.check_for_sde_updates",
+        "schedule": crontab(minute="0", hour="12"),  # daily 12:00 UTC
     }
 ```
 
-### Step 3.1 - (Optional) Add own Logger File<a name="step-31---optional-add-own-logger-file"></a>
+### 4. Migrate, load the SDE and collect static files
 
-To set up the Logger add following code to your `local.py`
-Ensure that you have writing permission in logs folder.
+```shell
+python manage.py migrate eve_sde   # skip if already migrated
+python manage.py migrate aafenrir
+python manage.py esde_load_sde   # once, skip if already loaded
+python manage.py collectstatic --noinput
+```
+
+### 5. Restart Alliance Auth
+
+Restart your supervisor services (or containers) so the workers pick up the new tasks.
+
+### 6. Give permissions and add your corporation
+
+Give your members `aafenrir.basic_access` (see [Permissions](#-permissions)). A user with `manage_access` adds the corporation under **Add Company**; the character used for it needs to grant the ESI scopes the app asks for (corporation contracts and structures).
+
+<details>
+<summary><b>Optional: own log file</b></summary>
+
+Make sure Alliance Auth can write to the `log` folder.
 
 ```python
 LOGGING["handlers"]["aafenrir_file"] = {
@@ -98,69 +118,48 @@ LOGGING["loggers"]["extensions.aafenrir"] = {
 }
 ```
 
-### Step 4 - Migrate & Preload EVE SDE Data<a name="step-4---migrate--preload-eve-sde-data"></a>
+</details>
 
-AA Skillfarm uses EVE SDE data to map IDs to names for EveTypes. You will need to preload some data from SDE once.
+## 🔐 Permissions
+
+| Permission      | Who should get it             | Grants                                                                                                    |
+| :-------------- | :---------------------------- | :-------------------------------------------------------------------------------------------------------- |
+| `basic_access`  | All members                   | Use the app: Calculator, Contracts Queue and Settings                                                     |
+| `manage_access` | Logistics managers            | Route Admin and **Add Company** (add or update the contract handler of a corporation)                     |
+| `full_access`   | Admins of the courier service | Everything of `manage_access` plus the Administration; also receives the notification about new contracts |
+
+## ⚙️ Settings
+
+All settings are optional and go into `local.py`.
+
+| Setting                      | Default         | Description                                                                       |
+| :--------------------------- | :-------------- | :-------------------------------------------------------------------------------- |
+| `AA_FENRIR_APP_NAME`         | `"AA Fenrir"`   | Name of the app in the menu                                                       |
+| `AA_FENRIR_MAX_VOLUME`       | `10000000`      | Upper limit of the cargo volume in m³ in the calculator when no route is selected |
+| `AA_FENRIR_MAX_COLLATERAL`   | `1000000000000` | Upper limit of the collateral in ISK in the calculator when no route is selected  |
+| `AA_FENRIR_TASKS_TIME_LIMIT` | `1200`          | Time in seconds after which a task times out                                      |
+| `AA_FENRIR_BULK_BATCH_SIZE`  | `500`           | Reserved batch size for bulk database inserts; the app does not use it yet        |
+
+## 🔄 Updating
 
 ```shell
-python manage.py migrate eve_sde
-python manage.py esde_load_sde
-```
-
-### Step 4.1 - Migrate App and collect static<a name="step-41---migrate-app-and-collect-static"></a>
-
-Migrate the app and collect static.
-
-```shell
+pip install -U aa-fenrir
 python manage.py migrate aafenrir
 python manage.py collectstatic --noinput
 ```
 
-### Step 5 - Setting up Permissions<a name="step-5---setting-up-permissions"></a>
+Then restart Alliance Auth. Check the [CHANGELOG](CHANGELOG.md) for breaking changes first.
 
-With the Following IDs you can set up the permissions for the Fenrir
-
-| ID              | Description                      |                                                        |
-| :-------------- | :------------------------------- | :----------------------------------------------------- |
-| `basic_access`  | Can access the Fenrir module     | All Members with the Permission can access the Fenrir. |
-| `manage_access` | Can Manage Fenrir module         | Can manage Application                                 |
-| `full_access`   | Has full access to Fenrir Module | Has Full Access                                        |
-
-### Step 6 - (Optional) Setting up Compatibilies<a name="step-6---optional-setting-up-compatibilies"></a>
-
-The Following Settings can be setting up in the `local.py`
-
-- AA_FENRIR_APP_NAME: `"YOURNAME"` - Set the name of the APP
-- AA_FENRIR_MAX_VOLUME: `10000000` - Upper limit of the cargo volume in m³ in the calculator when no route is active
-- AA_FENRIR_MAX_COLLATERAL: `1000000000000` - Upper limit of the collateral in ISK in the calculator when no route is active
-- AA_FENRIR_TASKS_TIME_LIMIT: `7200` - Defines the time (in seconds) a task will timeout
-
-## Frontend<a name="frontend"></a>
-
-The frontend is a React 19 SPA (TypeScript, Vite) in `frontend/`. Its shared base (tables, modals, loaders, menu, hooks, the `AuthBase` page layout, the API client and styles) comes from the npm package [aa-geuthur-react](https://github.com/Geuthur/aa-geuthur-react); the app extends it through props and wrappers and does not copy its files.
-
-| Command                        | Description                                                          |
-| :----------------------------- | :------------------------------------------------------------------- |
-| `make react-build`             | Type-checks and builds the frontend                                  |
-| `make react-test`              | Runs the frontend unit tests (Vitest)                                |
-| `make react-lint`              | Runs ESLint                                                          |
-| `make react-openapi`           | Exports the OpenAPI schema and generates the TypeScript types        |
-| `make react-translations`      | Scans the app texts into `frontend/i18n/<lng>/translation.json`      |
-| `make react-copy-translations` | Copies the i18n translations of the app to Django's static directory |
-
-## Translations<a name="translations"></a>
+## 🌍 Translations
 
 [![Translations](https://weblate.geuthur.de/widget/allianceauth/aa-fenrir/multi-auto.svg)](https://weblate.geuthur.de/engage/allianceauth/)
 
-Help us translate this app into your language or improve existing translations. Join our team!"
+Help translate AA Fenrir into your language on [Weblate](https://weblate.geuthur.de/engage/allianceauth/).
 
-The texts of the app live in the namespace `translation` (`frontend/i18n/<lng>/translation.json`). The shared frontend components (tables, modals, menu, loaders) come from the npm package [aa-geuthur-react](https://github.com/Geuthur/aa-geuthur-react); their texts live in the namespace `aa-geuthur-react`, the package bundles them and registers them with i18next itself, so the app neither copies nor loads them. Both are translated on Weblate, the package in its own component. Only `en` holds the English texts and is maintained by the scanner. The other languages hold only real translations, as Weblate writes them; untranslated strings are not in the file and fall back to English at runtime (`fallbackLng: "en"`).
+## 🤝 Contributing
 
-## Contributing<a name="contributing"></a>
+Bug reports and ideas are welcome in the [issues](https://github.com/Geuthur/aa-fenrir/issues). Before a pull request, please read the [contribution guidelines](CONTRIBUTING.md).
 
-You want to improve the project?
-Please ensure you read the [Contribution Guidelines]
+If you like the app, you can support it here:
 
-<!-- MD Links -->
-
-[contribution guidelines]: https://github.com/Geuthur/aa-fenrir/blob/master/CONTRIBUTING.md "Contribution Guidelines"
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/W7W810Q5J4)
