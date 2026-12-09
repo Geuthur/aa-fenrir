@@ -1,12 +1,11 @@
 """Permission rules of the app."""
 
 # Django
-from django.contrib.auth.models import Permission as AuthPermission
 from django.db import models
 from django.db.models import Q, QuerySet
 
 # Alliance Auth
-from allianceauth.authentication.models import User
+from allianceauth.authentication.models import Permission, User
 
 
 class GeneralManager(models.Manager):
@@ -44,7 +43,7 @@ class GeneralManager(models.Manager):
         Permissions can come from the user, one of their groups or their
         state. Superusers are included, as `has_perm` is always True for them.
         """
-        permissions = AuthPermission.objects.filter(
+        permissions = Permission.objects.filter(
             content_type__app_label="aafenrir", codename__in=codenames
         )
         return (

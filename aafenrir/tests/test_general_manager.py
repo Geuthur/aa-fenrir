@@ -1,7 +1,8 @@
 """Tests for the permission rules of the GeneralManager."""
 
-# Django
-from django.contrib.auth.models import Group, Permission
+# Alliance Auth
+from allianceauth.authentication.models import Permission
+from allianceauth.groupmanagement.models import Group
 
 # AA Fenrir
 from aafenrir.managers.general import GeneralManager

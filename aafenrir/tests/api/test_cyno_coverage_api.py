@@ -10,10 +10,13 @@ from unittest.mock import patch
 from evesde_factory.eve_sde import SolarSystemFactory
 
 # Django
-from django.contrib.auth.models import Group, Permission
 from django.db import connection
 from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
+
+# Alliance Auth
+from allianceauth.authentication.models import Permission
+from allianceauth.groupmanagement.models import Group
 
 # AA Fenrir
 from aafenrir.helpers.cyno_coverage import corptools_installed
