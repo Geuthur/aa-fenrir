@@ -26,20 +26,9 @@ Section Order:
 ### Removed
 -->
 
-### Changed
-
-- Requires Alliance Auth 5.5 or newer and django-eveonline-sde 2.0 or newer
-- README: new layout with feature table, step-by-step installation, permission and settings tables with current defaults and an update guide; the translation notes for developers moved to `CONTRIBUTING.md`
-- Package description: "Freight delivery system for Alliance Auth" instead of the template placeholder
-- **Permissions**: `GeneralManager.has_admin_access` is renamed to `has_full_access`, as in the app template. The API field `has_admin_access` of `user/`, permissions and behavior are unchanged.
-- CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release
-- CI: Python tests run on 3.12 to 3.14 (3.10 and 3.11 dropped) and also against MySQL 9.7
-- Requires Python 3.12 or newer
-- pre-commit targets Python 3.12 (pyupgrade, black, blacken-docs, pylint), `tox.ini` no longer lists Python 3.11
-- Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" test against Alliance Auth 6 / Django 6
-- `Permission` and `Group` are imported from Alliance Auth instead of Django
-
 <!-- Your changes go here -->
+
+## [1.1.0] - 2026-12-09
 
 ### Fixed
 
@@ -48,6 +37,14 @@ Section Order:
 
 ### Changed
 
+- Requires Alliance Auth 5.5 or newer and django-eveonline-sde 2.0 or newer
+- README: new layout with feature table, step-by-step installation, permission and settings tables with current defaults and an update guide; the translation notes for developers moved to `CONTRIBUTING.md`
+- Package description: "Freight delivery system for Alliance Auth" instead of the template placeholder
+- **Permissions**: `GeneralManager.has_admin_access` is renamed to `has_full_access`, as in the app template. The API field `has_admin_access` of `user/`, permissions and behavior are unchanged.
+- CI: checks run only on pull requests and pushes to `master`; the separate PyPI build test workflow is removed, `release.yml` builds the package on release
+- Requires Python 3.12 or newer: CI tests run on 3.12 to 3.14 (and also against MySQL 9.7), pre-commit targets Python 3.12
+- Tests: new tox environment `allianceauth-development` (`make tox-tests-development`) and non-blocking CI job "AA Development" test against Alliance Auth 6 / Django 6
+- `Permission` and `Group` are imported from Alliance Auth instead of Django
 - Frontend: aa-geuthur-react 2.0.0
 - CI: non-blocking job "AA Migration" upgrades a MariaDB database from Alliance Auth 5 to Alliance Auth 6 and checks that the data is kept (`.github/scripts/aa6-migration-check.sh`, app-specific `aa6_migration_check.py`)
 - Frontend: `tsconfig.app.json` loads the jest-dom types for Vitest, like the app template
@@ -222,4 +219,5 @@ Section Order:
 
 [0.0.1]: https://github.com/Geuthur/aa-fenrir/compare/v0.0.1...v0.0.1 "0.0.1"
 [1.0.0]: https://github.com/Geuthur/aa-fenrir/compare/v0.0.1...v1.0.0 "v1.0.0"
-[in development]: https://github.com/Geuthur/aa-fenrir/compare/v1.0.0...HEAD "In Development"
+[1.1.0]: https://github.com/Geuthur/aa-fenrir/compare/v1.0.0...v1.1.0 "v1.1.0"
+[in development]: https://github.com/Geuthur/aa-fenrir/compare/v1.1.0...HEAD "In Development"
