@@ -8,8 +8,8 @@ msgstr ""
 "Project-Id-Version: AA Fenrir\n"
 "Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-"
 "fenrir/\n"
-"POT-Creation-Date: 2026-09-20 17:08+0200\n"
-"PO-Revision-Date: 2026-12-06 08:26+0000\n"
+"POT-Creation-Date: 2026-12-09 23:02+0100\n"
+"PO-Revision-Date: 2026-12-09 22:47+0000\n"
 "Last-Translator: Geuthur <devgeuthur@gmail.com>\n"
 "Language-Team: German <https://weblate.geuthur.de/projects/allianceauth/aa-"
 "fenrir/de/>\n"
@@ -20,378 +20,331 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Weblate 2026.11.2\n"
 
-#: aafenrir/api/contract.py:36 aafenrir/api/contract.py:103
-#: aafenrir/api/contract.py:170 aafenrir/api/contract.py:265
-#: aafenrir/api/contract.py:288 aafenrir/api/contract.py:343
-#: aafenrir/api/contract.py:396 aafenrir/api/contract.py:420
-#: aafenrir/api/general.py:65 aafenrir/api/general.py:107
 msgid "Permission Denied."
 msgstr "Zugriff verweigert."
 
-#: aafenrir/api/contract.py:114 aafenrir/api/contract.py:270
+msgid "Handler not found."
+msgstr "Handler nicht gefunden."
+
+#, python-format
+msgid "Update for %(name)s queued."
+msgstr "Aktualisierung für %(name)s eingereiht."
+
+#, python-format
+msgid "Handler %(name)s deleted."
+msgstr "Handler %(name)s gelöscht."
+
+msgid "Update for all handlers queued."
+msgstr "Aktualisierung für alle Handler eingereiht."
+
+msgid "Permission Denied"
+msgstr "Zugriff verweigert"
+
 msgid "Route preset not found."
 msgstr "Routen-Vorlage nicht gefunden."
 
-#: aafenrir/api/contract.py:174
 msgid "Origin and destination systems are required."
 msgstr "Start- und Zielsysteme sind erforderlich."
 
-#: aafenrir/api/contract.py:181 aafenrir/api/contract.py:350
-#: aafenrir/api/eve_sde.py:40
 msgid "Solar system not found."
 msgstr "Sonnensystem nicht gefunden."
 
-#: aafenrir/api/contract.py:275
 msgid "Route preset deleted successfully."
 msgstr "Routen-Vorlage erfolgreich gelöscht."
 
-#: aafenrir/api/contract.py:403
 msgid "Route system not found."
 msgstr "Routensystem nicht gefunden."
 
-#: aafenrir/api/contract.py:407
 msgid "Route system removed successfully."
 msgstr "Routensystem erfolgreich entfernt."
 
-#: aafenrir/api/eve_sde.py:34 aafenrir/api/eve_sde.py:55
-msgid "You do not have access to this resource."
-msgstr "Sie haben keinen Zugriff auf diese Ressource."
+msgid "Unknown"
+msgstr "Unbekannt"
 
-#: aafenrir/api/general.py:33
 msgid "Calculator"
 msgstr "Rechner"
 
-#: aafenrir/api/general.py:34
 msgid "Contracts Queue"
 msgstr "Vertragswarteschlange"
 
-#: aafenrir/api/general.py:35
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: aafenrir/api/general.py:40
 msgid "Route Admin"
 msgstr "Routen-Verwaltung"
 
-#: aafenrir/api/general.py:44
 msgid "Add Company"
 msgstr "Firma hinzufügen"
 
-#: aafenrir/api/general.py:126
-msgid "Invalid input data. Please check the format and try again."
-msgstr ""
-"Ungültige Eingabedaten. Bitte überprüfen Sie das Format und versuchen Sie es "
-"erneut."
+msgid "Administration"
+msgstr "Verwaltung"
 
-#: aafenrir/api/general.py:132
-msgid "User settings updated successfully."
-msgstr "Benutzereinstellungen erfolgreich aktualisiert."
-
-#: aafenrir/forms.py:14
-msgid "Disable Notifications"
-msgstr "Benachrichtigungen deaktivieren"
-
-#: aafenrir/forms.py:18
-msgid "Check this box to disable notifications for expired belt timers."
-msgstr ""
-"Aktivieren Sie diese Option, um Benachrichtigungen für abgelaufene Belt-"
-"Timer zu deaktivieren."
-
-#: aafenrir/helpers/choice.py:17 aafenrir/models/fenrir.py:105
 msgid "Character"
 msgstr "Charakter"
 
-#: aafenrir/helpers/choice.py:18
 msgid "Corporation"
 msgstr "Corporation"
 
-#: aafenrir/helpers/choice.py:19
 msgid "Alliance"
 msgstr "Allianz"
 
-#: aafenrir/helpers/choice.py:25
 msgid "Pending"
 msgstr "Ausstehend"
 
-#: aafenrir/helpers/choice.py:26
 msgid "In Progress"
 msgstr "in Arbeit"
 
-#: aafenrir/helpers/choice.py:27
 msgid "Finished Issuer"
 msgstr "Abgeschlossen (Ersteller)"
 
-#: aafenrir/helpers/choice.py:28
 msgid "Finished Contractor"
 msgstr "Abgeschlossen (Auftragnehmer)"
 
-#: aafenrir/helpers/choice.py:29
 msgid "Finished"
 msgstr "Abgeschlossen"
 
-#: aafenrir/helpers/choice.py:30
 msgid "Canceled"
 msgstr "Abgebrochen"
 
-#: aafenrir/helpers/choice.py:31
 msgid "Rejected"
 msgstr "Abgewiesen"
 
-#: aafenrir/helpers/choice.py:32
 msgid "Failed"
 msgstr "Fehlgeschlagen"
 
-#: aafenrir/helpers/choice.py:33
 msgid "Deleted"
 msgstr "Gelöscht"
 
-#: aafenrir/helpers/choice.py:34
 msgid "Reversed"
 msgstr "Rückgängig gemacht"
 
-#: aafenrir/helpers/choice.py:59
 msgid "Jumpfreighter"
 msgstr "Sprungfrachter"
 
-#: aafenrir/helpers/choice.py:60
 msgid "Deep Space Transport"
 msgstr "Tiefraumtransporter"
 
-#: aafenrir/helpers/choice.py:61
 msgid "Freighter"
 msgstr "Frachter"
 
-#: aafenrir/helpers/choice.py:67
 msgid "Safe"
 msgstr "Sicher"
 
-#: aafenrir/helpers/choice.py:68
 msgid "Cyno Guarded"
 msgstr "Cyno-gesichert"
 
-#: aafenrir/managers.py:323
 #, python-format
 msgid "%s: Contracts not modified since last check."
 msgstr "%s: Verträge seit der letzten Prüfung unverändert."
 
-#: aafenrir/models/fenrir.py:90 aafenrir/models/fenrir.py:91
 msgid "contract handler"
 msgstr "Vertrags-Handler"
 
-#: aafenrir/models/fenrir.py:98
 msgid "organization"
 msgstr "Organisation"
 
-#: aafenrir/models/fenrir.py:107
 msgid "Character used for syncing contracts"
 msgstr "Charakter für die Synchronisierung der Verträge"
 
-#: aafenrir/models/fenrir.py:114
 msgid "version hash"
 msgstr "Versions-Hash"
 
-#: aafenrir/models/fenrir.py:115
 msgid "hash to identify changes to contracts"
 msgstr "Hash zum Erkennen von Änderungen an Verträgen"
 
-#: aafenrir/models/fenrir.py:121
 msgid "last sync at"
 msgstr "zuletzt synchronisiert am"
 
-#: aafenrir/models/fenrir.py:122
 msgid "when the last sync happened"
 msgstr "Zeitpunkt der letzten Synchronisierung"
 
-#: aafenrir/models/fenrir.py:179 aafenrir/models/fenrir.py:259
 msgid "ID"
 msgstr "ID"
 
-#: aafenrir/models/fenrir.py:182
 msgid "Category"
 msgstr "Kategorie"
 
-#: aafenrir/models/fenrir.py:184 aafenrir/models/fenrir.py:273
 msgid "Name"
 msgstr "Name"
 
-#: aafenrir/models/fenrir.py:252
 msgid "Location"
 msgstr "Standort"
 
-#: aafenrir/models/fenrir.py:253
 msgid "Locations"
 msgstr "Standorte"
 
-#: aafenrir/models/fenrir.py:328 aafenrir/models/fenrir.py:681
 msgid "Contract"
 msgstr "Vertrag"
 
-#: aafenrir/models/fenrir.py:329
 msgid "Contracts"
 msgstr "Verträge"
 
-#: aafenrir/models/fenrir.py:338
 msgid "Contract ID"
 msgstr "Vertrags-ID"
 
-#: aafenrir/models/fenrir.py:346
 msgid "Acceptor"
 msgstr "Angenommen von"
 
-#: aafenrir/models/fenrir.py:348
 msgid "Character of acceptor or None if accepted by corp"
-msgstr "Charakter, der angenommen hat, oder leer, wenn eine Corp angenommen hat"
+msgstr ""
+"Charakter, der angenommen hat, oder leer, wenn eine Corp angenommen hat"
 
-#: aafenrir/models/fenrir.py:357
 msgid "Acceptor Corporation"
 msgstr "Annehmende Corporation"
 
-#: aafenrir/models/fenrir.py:359
 msgid "Corporation of acceptor"
 msgstr "Corporation des Annehmenden"
 
-#: aafenrir/models/fenrir.py:362
 msgid "Collateral"
 msgstr "Sicherheit"
 
-#: aafenrir/models/fenrir.py:367
 msgid "Date Accepted"
 msgstr "Angenommen am"
 
-#: aafenrir/models/fenrir.py:374
 msgid "Date Completed"
 msgstr "Abgeschlossen am"
 
-#: aafenrir/models/fenrir.py:377
 msgid "Date Expired"
 msgstr "Abgelaufen am"
 
-#: aafenrir/models/fenrir.py:379
 msgid "Date Issued"
 msgstr "Erstellt am"
 
-#: aafenrir/models/fenrir.py:387 aafenrir/models/fenrir.py:691
 msgid "Date Notified"
 msgstr "Benachrichtigt am"
 
-#: aafenrir/models/fenrir.py:388
 msgid "Datetime of latest notification, None = none has been sent"
 msgstr "Zeitpunkt der letzten Benachrichtigung, leer = noch keine gesendet"
 
-#: aafenrir/models/fenrir.py:392
 msgid "Days to Complete"
 msgstr "Tage bis zur Fertigstellung"
 
-#: aafenrir/models/fenrir.py:398
 msgid "End Location"
 msgstr "Zielort"
 
-#: aafenrir/models/fenrir.py:402
 msgid "For Corporation"
 msgstr "Für Corporation"
 
-#: aafenrir/models/fenrir.py:406
 msgid "Issuer Corporation"
 msgstr "Corporation des Erstellers"
 
-#: aafenrir/models/fenrir.py:413
 msgid "Issuer"
 msgstr "Ersteller"
 
-#: aafenrir/models/fenrir.py:417
 msgid "Reward"
 msgstr "Belohnung"
 
-#: aafenrir/models/fenrir.py:422
 msgid "Start Location"
 msgstr "Startort"
 
-#: aafenrir/models/fenrir.py:430 aafenrir/models/fenrir.py:688
 msgid "Status"
 msgstr "Status"
 
-#: aafenrir/models/fenrir.py:438
 msgid "title"
 msgstr "Titel"
 
-#: aafenrir/models/fenrir.py:441
 msgid "Volume"
 msgstr "Volumen"
 
-#: aafenrir/models/fenrir.py:696
+msgid "Expired"
+msgstr "Abgelaufen"
+
 msgid "Contract customer notification"
 msgstr "Vertragsbenachrichtigung an Kunden"
 
-#: aafenrir/models/general.py:29
 msgid "Can access this app"
 msgstr "Kann auf diese App zugreifen"
 
-#: aafenrir/models/general.py:30
 msgid "Can manage"
 msgstr "Kann verwalten"
 
-#: aafenrir/models/general.py:31
 msgid "Full access"
 msgstr "Vollzugriff"
 
-#: aafenrir/models/route.py:60 aafenrir/models/route.py:72
-#: aafenrir/models/route.py:78 aafenrir/models/route.py:138
 msgid "N/A"
 msgstr "k. A."
 
-#: aafenrir/models/route.py:79
 msgid "Type of service for the route"
 msgstr "Art des Dienstes für die Route"
 
-#: aafenrir/models/route.py:84
 msgid "Maximum volume for the route"
 msgstr "Maximales Volumen für die Route"
 
-#: aafenrir/models/route.py:89
 msgid "Maximum collateral for the route"
 msgstr "Maximale Sicherheit für die Route"
 
-#: aafenrir/models/route.py:94
 msgid "Base fee for the route"
 msgstr "Grundgebühr für die Route"
 
-#: aafenrir/models/route.py:99
 msgid "Fee per cubic meter for the route"
 msgstr "Gebühr pro Kubikmeter für die Route"
 
-#: aafenrir/models/route.py:106
 msgid "Fee per light-year for the route"
 msgstr "Gebühr pro Lichtjahr für die Route"
 
-#: aafenrir/models/route.py:111
 msgid "Collateral percentage for the route"
 msgstr "Sicherheit in Prozent für die Route"
 
-#: aafenrir/models/route.py:116
 msgid "Minimum reward for the route"
 msgstr "Mindestbelohnung für die Route"
 
-#: aafenrir/models/route.py:121
 msgid "Estimated time for the route in minutes"
 msgstr "Geschätzte Dauer der Route in Minuten"
 
-#: aafenrir/models/route.py:125
 msgid "Indicates if the route is a cyno route"
 msgstr "Gibt an, ob die Route eine Cyno-Route ist"
 
-#: aafenrir/models/route.py:132
 msgid "Cyno waypoints for the route"
 msgstr "Cyno-Wegpunkte der Route"
 
-#: aafenrir/models/route.py:139
 msgid "Danger level for the route"
 msgstr "Gefahrenstufe der Route"
 
-#: aafenrir/templates/aafenrir/base.html:5
-#: aafenrir/templates/aafenrir/base.html:9
-msgid "Fenrir"
-msgstr "Fenrir"
+msgid "Indicates if alliance subsidy is enabled for this route"
+msgstr "Gibt an, ob für diese Route ein Allianz-Zuschuss aktiv ist"
 
-#: aafenrir/templates/aafenrir/base.html:64
-msgid "Internal Server Error"
-msgstr "Interner Server Fehler"
+msgid "Contract handler corporation/alliance to assign contracts to"
+msgstr ""
+"Corporation/Allianz des Vertrags-Handlers, der die Contracts zugewiesen "
+"werden"
+
+msgid "Days until courier contract expires"
+msgstr "Tage bis der Courier-Contract abläuft"
+
+msgid "Days to complete the contract"
+msgstr "Tage zum Erledigen des Contracts"
+
+msgid "This character does not belong to your account."
+msgstr "Dieser Charakter gehört nicht zu deinem Konto."
+
+msgid "NPC corporations can not be added."
+msgstr "NPC-Corporations können nicht hinzugefügt werden."
+
+#, python-format
+msgid "%(corporation)s successfully added or updated."
+msgstr "%(corporation)s erfolgreich hinzugefügt oder aktualisiert."
+
+#~ msgid "You do not have access to this resource."
+#~ msgstr "Sie haben keinen Zugriff auf diese Ressource."
+
+#~ msgid "Invalid input data. Please check the format and try again."
+#~ msgstr ""
+#~ "Ungültige Eingabedaten. Bitte überprüfen Sie das Format und versuchen Sie "
+#~ "es erneut."
+
+#~ msgid "User settings updated successfully."
+#~ msgstr "Benutzereinstellungen erfolgreich aktualisiert."
+
+#~ msgid "Disable Notifications"
+#~ msgstr "Benachrichtigungen deaktivieren"
+
+#~ msgid "Check this box to disable notifications for expired belt timers."
+#~ msgstr ""
+#~ "Aktivieren Sie diese Option, um Benachrichtigungen für abgelaufene Belt-"
+#~ "Timer zu deaktivieren."
+
+#~ msgid "Fenrir"
+#~ msgstr "Fenrir"
+
+#~ msgid "Internal Server Error"
+#~ msgstr "Interner Server Fehler"
