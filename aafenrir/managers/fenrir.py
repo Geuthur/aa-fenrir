@@ -7,13 +7,14 @@ from time import sleep
 from typing import TYPE_CHECKING, Any
 
 # Django
-from django.db import models, transaction
+from django.db import IntegrityError, models, transaction
 from django.utils.timezone import now
 from django.utils.translation import gettext_lazy as _
 
 # Alliance Auth
 from allianceauth.authentication.models import User
 from allianceauth.eveonline.models import EveCharacter, EveCorporationInfo
+from esi.errors import TokenError
 from esi.exceptions import HTTPClientError, HTTPNotModified
 from esi.models import Token
 
@@ -212,10 +213,31 @@ class ContractHandlerManager(models.Manager["ContractHandlerContext"]):
         """Update contracts from ESI."""
         contract_corp = self.get(organization=corporation_id)
 
-        token = Token.get_token(
-            contract_corp.character.character.character_id,
-            contract_corp.get_esi_scopes(),
-        )
+        if contract_corp.character is None:
+            logger.warning(
+                "%s: No character set for syncing contracts, skipping update.",
+                contract_corp,
+            )
+            return
+
+        try:
+            # require_valid() deletes tokens that fail to refresh. The delete can
+            # fail (e.g. a foreign key of another app), the savepoint keeps the
+            # transaction usable. TokenError is caught inside, so a successful
+            # delete is kept.
+            with transaction.atomic():
+                try:
+                    token = contract_corp.get_token()
+                except TokenError as exc:
+                    logger.warning("%s, skipping update.", exc)
+                    return
+        except IntegrityError as exc:
+            logger.warning(
+                "%s: Could not delete invalid token, skipping update: %s",
+                contract_corp,
+                exc,
+            )
+            return
         try:
             contracts_obj = esi.client.Contracts.GetCorporationsCorporationIdContracts(
                 corporation_id=contract_corp.organization.eve_id, token=token
