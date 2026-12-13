@@ -28,6 +28,8 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [1.1.1] - 2026-12-13
+
 ### Fixed
 
 - Contract sync no longer fails with an ESI error when the handler has no character or no valid token, it logs a warning and skips the update (`ContractHandler.token()` renamed to `get_token()`)
@@ -229,4 +231,5 @@ Section Order:
 [0.0.1]: https://github.com/Geuthur/aa-fenrir/compare/v0.0.1...v0.0.1 "0.0.1"
 [1.0.0]: https://github.com/Geuthur/aa-fenrir/compare/v0.0.1...v1.0.0 "v1.0.0"
 [1.1.0]: https://github.com/Geuthur/aa-fenrir/compare/v1.0.0...v1.1.0 "v1.1.0"
-[in development]: https://github.com/Geuthur/aa-fenrir/compare/v1.1.0...HEAD "In Development"
+[1.1.1]: https://github.com/Geuthur/aa-fenrir/compare/v1.1.0...v1.1.1 "v1.1.1"
+[in development]: https://github.com/Geuthur/aa-fenrir/compare/v1.1.1...HEAD "In Development"
