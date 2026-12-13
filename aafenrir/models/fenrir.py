@@ -144,7 +144,7 @@ class ContractHandler(models.Model):
         grace_deadline = now() - timedelta(minutes=90)
         return self.last_sync and self.last_sync > grace_deadline
 
-    def token(self) -> Token:
+    def get_token(self) -> Token:
         """Returns an valid esi token for the contract handler.
 
         Raises exception on any error

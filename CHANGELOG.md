@@ -30,7 +30,7 @@ Section Order:
 
 ### Fixed
 
-- Contract sync no longer fails with an ESI error when the handler has no character or no valid token, it logs a warning and skips the update
+- Contract sync no longer fails with an ESI error when the handler has no character or no valid token, it logs a warning and skips the update (`ContractHandler.token()` renamed to `get_token()`)
 
 ## [1.1.0] - 2026-12-09
 

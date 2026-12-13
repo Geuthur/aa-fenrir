@@ -10,6 +10,7 @@ import pook
 from evesde_factory.allianceauth import EveCharacterFactory, EveCorporationInfoFactory
 
 # Django
+from django.db import IntegrityError
 from django.test import TestCase
 from django.utils import timezone
 
@@ -232,7 +233,7 @@ class TestUpdateCorporationContractWithoutToken(AuthTestCase):
             )
 
         # Expected Result
-        self.assertIn("No valid token", logs.output[0])
+        self.assertIn("No valid token found", logs.output[0])
         handler.refresh_from_db()
         self.assertEqual(handler.last_sync, last_sync)
         self.assertFalse(Contract.objects.exists())
@@ -253,3 +254,25 @@ class TestUpdateCorporationContractWithoutToken(AuthTestCase):
         self.assertIn("No character set", logs.output[0])
         handler.refresh_from_db()
         self.assertEqual(handler.last_sync, last_sync)
+
+    @pook.on
+    @patch(f"{MODEL_PATH}.ContractHandler.get_token")
+    def test_should_skip_update_when_invalid_token_cannot_be_deleted(
+        self, mock_get_token
+    ):
+        # Test Data
+        handler_user = UserMainFactory(scopes=ContractHandler.get_esi_scopes())
+        handler = ContractHandlerFactory(
+            character=handler_user.character_ownerships.get()
+        )
+        mock_get_token.side_effect = IntegrityError("Cannot delete token")
+
+        # Test Action
+        with self.assertLogs(logger.logger, level="WARNING") as logs:
+            ContractHandler.objects.update_corporation_contract(
+                handler.organization.eve_id
+            )
+
+        # Expected Result
+        self.assertIn("Could not delete invalid token", logs.output[0])
+        self.assertFalse(Contract.objects.exists())

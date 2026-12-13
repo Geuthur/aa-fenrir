@@ -52,7 +52,7 @@ def get_handler_status(handler: ContractHandler) -> str:
         # successful delete is kept.
         with transaction.atomic():
             try:
-                handler.token()
+                handler.get_token()
             except TokenError:
                 return "token_error"
     except IntegrityError as exc:
