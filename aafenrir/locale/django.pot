@@ -7,7 +7,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: AA Fenrir\n"
-"Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/alliance-auth/aa-fenrir/\n"
+"Report-Msgid-Bugs-To: https://weblate.geuthur.de/projects/allianceauth/aa-fenrir/\n"
 "POT-Creation-Date: 2026-12-13 17:01+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
