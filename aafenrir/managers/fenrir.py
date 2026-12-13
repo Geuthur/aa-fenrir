@@ -212,10 +212,25 @@ class ContractHandlerManager(models.Manager["ContractHandlerContext"]):
         """Update contracts from ESI."""
         contract_corp = self.get(organization=corporation_id)
 
+        if contract_corp.character is None:
+            logger.warning(
+                "%s: No character set for syncing contracts, skipping update.",
+                contract_corp,
+            )
+            return
+
         token = Token.get_token(
             contract_corp.character.character.character_id,
             contract_corp.get_esi_scopes(),
         )
+        if not token:
+            logger.warning(
+                "%s: No valid token with the required scopes for %s, "
+                "skipping update.",
+                contract_corp,
+                contract_corp.character.character,
+            )
+            return
         try:
             contracts_obj = esi.client.Contracts.GetCorporationsCorporationIdContracts(
                 corporation_id=contract_corp.organization.eve_id, token=token

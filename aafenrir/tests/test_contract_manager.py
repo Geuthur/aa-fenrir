@@ -13,10 +13,13 @@ from evesde_factory.allianceauth import EveCharacterFactory, EveCorporationInfoF
 from django.test import TestCase
 from django.utils import timezone
 
+# Alliance Auth
+from esi.models import Token
+
 # AA Fenrir
 from aafenrir.helpers.choice import Status
 from aafenrir.models import Contract, ContractCustomerNotification, ContractHandler
-from aafenrir.providers import spec_file
+from aafenrir.providers import logger, spec_file
 from aafenrir.tests import AuthTestCase
 from aafenrir.tests.testdata.factory import UserMainFactory
 from aafenrir.tests.testdata.fenrir import ContractHandlerFactory, LocationFactory
@@ -204,3 +207,49 @@ class TestUpdateCorporationContract(AuthTestCase):
                 contract=contract, status=Status.OUTSTANDING
             ).exists()
         )
+
+
+class TestUpdateCorporationContractWithoutToken(AuthTestCase):
+    def setUp(self):
+        self.addCleanup(pook.reset)
+
+    @pook.on
+    def test_should_skip_update_when_handler_has_no_valid_token(self):
+        # Test Data
+        handler_user = UserMainFactory(scopes=ContractHandler.get_esi_scopes())
+        handler = ContractHandlerFactory(
+            character=handler_user.character_ownerships.get()
+        )
+        # Token without the contract scope, e.g. scope removed on re-login
+        for token in Token.objects.filter(user=handler_user):
+            token.scopes.clear()
+        last_sync = handler.last_sync
+
+        # Test Action
+        with self.assertLogs(logger.logger, level="WARNING") as logs:
+            ContractHandler.objects.update_corporation_contract(
+                handler.organization.eve_id
+            )
+
+        # Expected Result
+        self.assertIn("No valid token", logs.output[0])
+        handler.refresh_from_db()
+        self.assertEqual(handler.last_sync, last_sync)
+        self.assertFalse(Contract.objects.exists())
+
+    @pook.on
+    def test_should_skip_update_when_handler_has_no_character(self):
+        # Test Data
+        handler = ContractHandlerFactory()
+        last_sync = handler.last_sync
+
+        # Test Action
+        with self.assertLogs(logger.logger, level="WARNING") as logs:
+            ContractHandler.objects.update_corporation_contract(
+                handler.organization.eve_id
+            )
+
+        # Expected Result
+        self.assertIn("No character set", logs.output[0])
+        handler.refresh_from_db()
+        self.assertEqual(handler.last_sync, last_sync)
