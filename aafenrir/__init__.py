@@ -1,6 +1,6 @@
 """Initialize the app"""
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 __title__ = "Fenrir"
 
 __package_name__ = "aa-fenrir"
