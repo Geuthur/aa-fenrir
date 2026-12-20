@@ -26,16 +26,9 @@
     --fenrir-cell-rose: oklch(81% 0.117 11.638deg);
 
     /* Outer cards */
-    --fenrir-card-image: linear-gradient(to right in oklab, oklch(37.2% 0.044 257.287deg), oklch(27.9% 0.041 260.031deg));
-    --fenrir-card-border: rgb(15 23 42);
-    --fenrir-card-border-hover: rgb(51 65 85);
-
-    /*
-     * Colours of the pages, by use and shade of the dark look. The Flatly block below holds the light value.
-     * The -srgb shades differ slightly from the shade of the same name.
-     */
     --fenrir-bg-amber-950: oklch(27.9% 0.077 45.635deg);
     --fenrir-bg-black: rgb(0 0 0);
+    --fenrir-bg-blue-950: oklch(28.2% 0.091 267.935deg);
     --fenrir-bg-cyan-950: oklch(30.2% 0.056 229.695deg);
     --fenrir-bg-emerald-900: oklch(37.8% 0.077 168.94deg);
     --fenrir-bg-emerald-950: oklch(26.2% 0.051 172.552deg);
@@ -55,6 +48,7 @@
     --fenrir-scrollbar-thumb: rgb(30 41 59);
     --fenrir-border-amber-500: oklch(76.9% 0.188 70.08deg);
     --fenrir-border-amber-500-srgb: rgb(245 158 11);
+    --fenrir-border-blue-500: oklch(62.3% 0.214 259.815deg);
     --fenrir-border-cyan-400-srgb: rgb(34 211 238);
     --fenrir-border-cyan-500: oklch(71.5% 0.143 215.221deg);
     --fenrir-border-cyan-500-srgb: rgb(6 182 212);
@@ -71,6 +65,9 @@
     --fenrir-border-slate-800: oklch(27.9% 0.041 260.031deg);
     --fenrir-border-teal-500: oklch(70.4% 0.14 182.503deg);
     --fenrir-border-white: rgb(255 255 255);
+    --fenrir-card-border: rgb(15 23 42);
+    --fenrir-card-border-hover: rgb(51 65 85);
+    --fenrir-card-image: linear-gradient(to right in oklab, oklch(37.2% 0.044 257.287deg), oklch(27.9% 0.041 260.031deg));
     --fenrir-text-amber-300: oklch(87.9% 0.169 91.605deg);
     --fenrir-text-amber-400: oklch(82.8% 0.189 84.429deg);
     --fenrir-text-blue-400: oklch(70.7% 0.165 254.624deg);
@@ -111,6 +108,8 @@ html[data-bs-theme="light"] {
     --fenrir-cell-purple: oklch(49.6% 0.265 301.924deg);
     --fenrir-cell-emerald: oklch(43.2% 0.095 166.913deg);
     --fenrir-cell-rose: oklch(45.5% 0.188 13.697deg);
+    --fenrir-bg-blue-950: oklch(90% 0.07 262deg);
+    --fenrir-border-blue-500: oklch(60% 0.20 262deg);
 
     /* Outer cards */
     --fenrir-card-image: linear-gradient(rgb(255 255 255), rgb(255 255 255));

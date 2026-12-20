@@ -21,7 +21,7 @@ export function QueueMetrics({
 
   return (
     <div className={`gap-4 ${styles.grid}`}>
-      <div className={`fenrir-gradient fenrir-border-500 p-4 shadow-lg ${styles.card}`}>
+      <div className={`fenrir-card fenrir-border-500 p-4 shadow-lg ${styles.card}`}>
         <div>
           <span className={styles.label}>
             {t('Pending Courier Queue')}
@@ -38,7 +38,7 @@ export function QueueMetrics({
         </div>
       </div>
 
-      <div className={`fenrir-gradient fenrir-border-500 p-4 shadow-lg ${styles.card}`}>
+      <div className={`fenrir-card fenrir-border-500 p-4 shadow-lg ${styles.card}`}>
         <div>
           <span className={styles.label}>
             {t('Active In-Transit Cargo')}
@@ -55,7 +55,7 @@ export function QueueMetrics({
         </div>
       </div>
 
-      <div className={`fenrir-gradient fenrir-border-500 p-4 shadow-lg ${styles.card}`}>
+      <div className={`fenrir-card fenrir-border-500 p-4 shadow-lg ${styles.card}`}>
         <div>
           <span className={styles.label}>
             {t('Outstanding Rewards Pool')}

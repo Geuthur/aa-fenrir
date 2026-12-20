@@ -30,7 +30,7 @@ Section Order:
 
 ### Added
 
-- Calculator: light version for the Flatly theme, Darkly looks as before
+- Calculator and contract queue: light version for the Flatly theme, Darkly looks as before
 
 ### Fixed
 

@@ -211,7 +211,7 @@ export function ContractQueue({ contracts, onNewQuoteClick }: ContractQueueProps
       <QueueMetrics pendingCount={pendingCount} totalVolume={totalVolume} totalRewards={totalRewards} />
 
       {/* Filter and Search Bar */}
-      <div className={`fenrir-gradient fenrir-border-500 fenrir-border-700 mt-4 p-4 shadow-lg gap-4 ${styles.toolbar}`}>
+      <div className={`fenrir-card fenrir-border-500 fenrir-border-700 mt-4 p-4 shadow-lg gap-4 ${styles.toolbar}`}>
         {/* Status Filter Pills */}
         <QueueFilter
           filterStatus={filterStatus}
