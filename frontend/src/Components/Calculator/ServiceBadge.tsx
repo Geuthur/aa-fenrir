@@ -16,7 +16,7 @@ export function ServiceBadge({ serviceType }: ServiceBadgeProps) {
   const badge = getServiceBadge(serviceType);
 
   return (
-    <Badge bg={badge.variant} className="font-monospace fw-normal">
+    <Badge bg={badge.variant} className="fenrir-badge font-monospace fw-normal">
       {t(badge.label)}
     </Badge>
   );

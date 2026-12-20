@@ -4,7 +4,7 @@
   margin-top: 1rem;
   overflow: hidden;
   border-radius: 0.75rem;
-  background-color: color-mix(in oklab, oklch(20.8% 0.042 265.755deg) 80%, transparent);
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-900) 80%, transparent);
   padding: 1.25rem;
   box-shadow: 0 20px 25px -5px rgb(0 0 0 / 10%), 0 8px 10px -6px rgb(0 0 0 / 10%);
 }
@@ -49,7 +49,7 @@
   margin-bottom: 0.25rem;
   height: 1.25rem;
   width: 1.25rem;
-  color: oklch(78.9% 0.154 211.53deg);
+  color: var(--fenrir-text-cyan-400);
 }
 
 .header-title {
@@ -58,7 +58,7 @@
   line-height: calc(14 / 9);
   font-weight: 700;
   letter-spacing: 0.025em;
-  color: rgb(255 255 255);
+  color: var(--fenrir-text-white);
 }
 
 .delivery-estimate {
@@ -68,19 +68,19 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: calc(4 / 3);
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 .delivery-icon {
   display: block;
   height: 0.875rem;
   width: 0.875rem;
-  color: oklch(78.9% 0.154 211.53deg);
+  color: var(--fenrir-text-cyan-400);
 }
 
 .delivery-hours {
   font-weight: 700;
-  color: oklch(86.5% 0.127 207.078deg);
+  color: var(--fenrir-text-cyan-300);
 }
 
 /* Warnings */
@@ -99,12 +99,12 @@
   border-radius: 0.5rem;
   border-style: solid;
   border-width: 1px;
-  border-color: color-mix(in oklab, oklch(63.7% 0.237 25.331deg) 40%, transparent);
-  background-color: color-mix(in oklab, oklch(25.8% 0.092 26.042deg) 40%, transparent);
+  border-color: color-mix(in oklab, var(--fenrir-border-red-500) 40%, transparent);
+  background-color: color-mix(in oklab, var(--fenrir-bg-red-950) 40%, transparent);
   padding: 0.75rem;
   font-size: 0.75rem;
   line-height: calc(4 / 3);
-  color: oklch(88.5% 0.062 18.334deg);
+  color: var(--fenrir-text-red-200);
 }
 
 .warning-icon {
@@ -112,7 +112,7 @@
   height: 1rem;
   width: 1rem;
   flex-shrink: 0;
-  color: oklch(70.4% 0.191 22.216deg);
+  color: var(--fenrir-text-red-400);
 }
 
 /* Hero Reward Banner */
@@ -120,9 +120,9 @@
   position: relative;
   margin-bottom: 1.25rem;
   border-radius: 0.75rem;
-  background-color: color-mix(in oklab, oklch(20.8% 0.042 265.755deg) 60%, transparent);
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-900) 60%, transparent);
   padding: 1rem;
-  border: 1px solid rgb(6 182 212 / 50%);
+  border: 1px solid var(--fenrir-border-panel);
 }
 
 .hero-content {
@@ -143,7 +143,7 @@
   font-family: var(--font-mono);
   font-size: var(--aa-font-size);
   letter-spacing: 0.05em;
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
   text-transform: uppercase;
 }
 
@@ -161,7 +161,7 @@
   line-height: 1.2;
   font-weight: 800;
   letter-spacing: 0.05em;
-  color: oklch(86.5% 0.127 207.078deg);
+  color: var(--fenrir-text-cyan-300);
   filter: drop-shadow(0 0 12px rgb(6 182 212 / 30%));
 }
 
@@ -177,29 +177,29 @@
   font-size: 0.875rem;
   line-height: calc(10 / 7);
   font-weight: 700;
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 .hero-compact-badge {
   border-radius: 0.25rem;
   border-style: solid;
   border-width: 1px;
-  border-color: color-mix(in oklab, oklch(71.5% 0.143 215.221deg) 30%, transparent);
-  background-color: color-mix(in oklab, oklch(30.2% 0.056 229.695deg) 60%, transparent);
+  border-color: color-mix(in oklab, var(--fenrir-border-cyan-500) 30%, transparent);
+  background-color: color-mix(in oklab, var(--fenrir-bg-cyan-950) 60%, transparent);
   padding-inline: 0.5rem;
   padding-block: 0.125rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: calc(4 / 3);
   white-space: nowrap;
-  color: oklch(86.5% 0.127 207.078deg);
+  color: var(--fenrir-text-cyan-300);
 }
 
 .hero-formula {
   margin-top: 0.25rem;
   font-family: var(--font-mono);
   font-size: var(--aa-font-size);
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 .hero-actions {
@@ -224,35 +224,35 @@
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
-  background-color: rgb(30 41 59) !important;
-  border: 1px solid rgb(51 65 85) !important;
+  background-color: var(--fenrir-bg-slate-800-srgb) !important;
+  border: 1px solid var(--fenrir-border-slate-700-srgb) !important;
 
-  --bs-btn-border-color: rgb(51 65 85) !important;
+  --bs-btn-border-color: var(--fenrir-border-slate-700-srgb) !important;
 
-  color: rgb(226 232 240) !important;
+  color: var(--fenrir-text-slate-200-srgb) !important;
 }
 
 .copy-reward-btn:hover {
-  background-color: rgb(51 65 85) !important;
-  border-color: rgb(6 182 212) !important;
+  background-color: var(--fenrir-bg-slate-700-srgb) !important;
+  border-color: var(--fenrir-border-cyan-500-srgb) !important;
 
-  --bs-btn-border-color: rgb(6 182 212) !important;
+  --bs-btn-border-color: var(--fenrir-border-cyan-500-srgb) !important;
 }
 
 .copy-check-icon {
   height: 0.875rem;
   width: 0.875rem;
-  color: oklch(76.5% 0.177 163.223deg);
+  color: var(--fenrir-text-emerald-400);
 }
 
 .copy-text-copied {
-  color: oklch(84.5% 0.143 164.978deg);
+  color: var(--fenrir-text-emerald-300);
 }
 
 .copy-icon {
   height: 0.875rem;
   width: 0.875rem;
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 /* Route preset available for a manually entered route */
@@ -269,7 +269,7 @@
 .preset-alert-icon {
   height: 1.5rem;
   width: 1.5rem;
-  color: oklch(63.7% 0.237 25.331deg);
+  color: var(--fenrir-text-red-500);
 }
 
 /* Touch devices cannot hover the exclamation mark, so they get the hint as text */
@@ -278,7 +278,7 @@
   display: none;
   font-family: var(--font-mono);
   font-size: var(--aa-font-size);
-  color: oklch(80.8% 0.114 19.571deg);
+  color: var(--fenrir-text-red-300);
 }
 
 @media (hover: none) {
@@ -299,7 +299,7 @@
   font-size: 0.75rem;
   line-height: calc(4 / 3);
   font-weight: 600;
-  border-color: oklch(76.5% 0.177 163.223deg) !important;
+  border-color: var(--fenrir-border-emerald-400) !important;
   background-color: oklch(50.8% 0.118 165.612deg) !important;
   color: rgb(255 255 255) !important;
   animation: pulse-emerald 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
@@ -344,9 +344,9 @@
 .tariff-card {
   margin-bottom: 1rem;
   border-radius: 0.5rem;
-  background-color: color-mix(in oklab, oklch(20.8% 0.042 265.755deg) 60%, transparent);
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-900) 60%, transparent);
   padding: 1rem;
-  border: 1px solid rgb(6 182 212 / 50%);
+  border: 1px solid var(--fenrir-border-panel);
 }
 
 .tariff-title {
@@ -359,14 +359,14 @@
   line-height: calc(4 / 3);
   font-weight: 400;
   letter-spacing: 0.05em;
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
   text-transform: uppercase;
 }
 
 .tariff-icon {
   height: 0.875rem;
   width: 0.875rem;
-  color: oklch(78.9% 0.154 211.53deg);
+  color: var(--fenrir-text-cyan-400);
 }
 
 .tariff-list {
@@ -377,7 +377,7 @@
 
 :where(.tariff-list > :not(:last-child)) {
   margin-block: 0 0.5rem;
-  border-color: color-mix(in oklab, oklch(27.9% 0.041 260.031deg) 60%, transparent);
+  border-color: color-mix(in oklab, var(--fenrir-border-slate-800) 60%, transparent);
   border-top-style: solid;
   border-bottom-style: solid;
   border-top-width: 0;
@@ -389,16 +389,16 @@
   align-items: center;
   justify-content: space-between;
   padding-top: 0.375rem;
-  color: oklch(86.9% 0.022 252.894deg);
+  color: var(--fenrir-text-slate-300);
 }
 
 .tariff-label {
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 .tariff-value {
   font-weight: 500;
-  color: rgb(255 255 255);
+  color: var(--fenrir-text-white);
 }
 
 .tariff-detail-group {
@@ -409,7 +409,7 @@
 
 .tariff-detail-sub {
   font-size: var(--aa-font-size);
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 .tariff-row-rush {
@@ -417,7 +417,7 @@
   align-items: center;
   justify-content: space-between;
   padding-top: 0.375rem;
-  color: oklch(87.9% 0.169 91.605deg);
+  color: var(--fenrir-text-amber-300);
 }
 
 .tariff-value-rush {
@@ -429,7 +429,7 @@
   align-items: center;
   justify-content: space-between;
   padding-top: 0.375rem;
-  color: oklch(84.5% 0.143 164.978deg);
+  color: var(--fenrir-text-emerald-300);
 }
 
 .tariff-value-subsidized {
@@ -440,9 +440,9 @@
 .carrier-card {
   margin-bottom: 1rem;
   border-radius: 0.5rem;
-  background-color: color-mix(in oklab, oklch(20.8% 0.042 265.755deg) 60%, transparent);
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-900) 60%, transparent);
   padding: 1rem;
-  border: 1px solid rgb(6 182 212 / 50%);
+  border: 1px solid var(--fenrir-border-panel);
 }
 
 .carrier-title {
@@ -454,7 +454,7 @@
   font-size: 0.75rem;
   line-height: calc(4 / 3);
   letter-spacing: 0.05em;
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
   text-transform: uppercase;
 }
 
@@ -467,7 +467,7 @@
 .carrier-icon {
   height: 0.875rem;
   width: 0.875rem;
-  color: oklch(78.9% 0.154 211.53deg);
+  color: var(--fenrir-text-cyan-400);
 }
 
 /* Fuel & Routing Grid */
@@ -485,9 +485,9 @@
 
 .transit-card {
   border-radius: 0.5rem;
-  background-color: color-mix(in oklab, oklch(20.8% 0.042 265.755deg) 60%, transparent);
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-900) 60%, transparent);
   padding: 0.875rem;
-  border: 1px solid rgb(6 182 212 / 50%);
+  border: 1px solid var(--fenrir-border-panel);
 }
 
 .transit-header {
@@ -498,14 +498,14 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: calc(4 / 3);
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
   text-transform: uppercase;
 }
 
 .transit-icon {
   height: 1rem;
   width: 1rem;
-  color: oklch(78.9% 0.154 211.53deg);
+  color: var(--fenrir-text-cyan-400);
 }
 
 .fuel-list {
@@ -525,11 +525,11 @@
 
 .fuel-value-cyan {
   font-weight: 700;
-  color: oklch(86.5% 0.127 207.078deg);
+  color: var(--fenrir-text-cyan-300);
 }
 
 .fuel-value-slate {
-  color: oklch(92.9% 0.013 255.508deg);
+  color: var(--fenrir-text-slate-200);
 }
 
 .fatigue-row {
@@ -539,11 +539,11 @@
 }
 
 .fatigue-label {
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 .fatigue-value {
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 .waypoint-chain {
@@ -566,18 +566,18 @@
   border-radius: 0.25rem;
   border-style: solid;
   border-width: 1px;
-  border-color: oklch(37.2% 0.044 257.287deg);
-  background-color: oklch(27.9% 0.041 260.031deg);
+  border-color: var(--fenrir-border-slate-700);
+  background-color: var(--fenrir-bg-slate-800);
   padding-inline: 0.5rem;
   padding-block: 0.125rem;
-  color: oklch(92.9% 0.013 255.508deg);
+  color: var(--fenrir-text-slate-200);
 }
 
 .waypoint-badge-covered {
   cursor: pointer;
-  border-color: oklch(76.5% 0.177 163.223deg);
+  border-color: var(--fenrir-border-emerald-400);
   font-weight: 600;
-  color: rgb(255 255 255);
+  color: var(--fenrir-text-white);
 }
 
 .waypoint-badge-covered:hover,
@@ -604,7 +604,7 @@
   margin-top: 0.5rem;
   border-top-style: solid;
   border-top-width: 1px;
-  border-color: color-mix(in oklab, rgb(255 255 255) 15%, transparent);
+  border-color: color-mix(in oklab, var(--fenrir-border-white) 15%, transparent);
   padding-top: 0.5rem;
 }
 
@@ -659,14 +659,14 @@
 
 .waypoint-arrow {
   font-weight: 700;
-  color: oklch(71.5% 0.143 215.221deg);
+  color: var(--fenrir-text-cyan-500);
 }
 
 .cyno-note {
   margin-top: 0.5rem;
   font-family: var(--font-mono);
   font-size: var(--aa-font-size);
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 /* Footer Actions */
@@ -719,9 +719,9 @@
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
-  border: 1px solid rgb(6 182 212 / 40%) !important;
+  border: 1px solid color-mix(in srgb, var(--fenrir-border-cyan-500-srgb) 40%, transparent) !important;
 
-  --bs-btn-border-color: rgb(6 182 212 / 40%) !important;
+  --bs-btn-border-color: color-mix(in srgb, var(--fenrir-border-cyan-500-srgb) 40%, transparent) !important;
 }
 
 .step-by-step-btn:hover {
@@ -737,18 +737,18 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: color-mix(in oklab, oklch(20.8% 0.042 265.755deg) 60%, transparent);
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-900) 60%, transparent);
   padding-block: 0.375rem;
   font-size: 0.75rem;
   line-height: calc(4 / 3);
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 .no-subsidy-label {
   display: flex;
   align-items: center;
   gap: 0.375rem;
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 .no-subsidy-dot {
@@ -761,16 +761,16 @@
 .no-subsidy-note {
   font-family: var(--font-mono);
   font-size: var(--aa-font-size);
-  color: color-mix(in oklab, oklch(71.2% 0.194 13.428deg) 90%, transparent);
+  color: color-mix(in oklab, var(--fenrir-text-rose-400) 90%, transparent);
   font-style: italic;
 }
 
 .contract-handler-badge {
-  background-color: color-mix(in oklab, oklch(30.2% 0.056 229.695deg) 60%, transparent);
+  background-color: color-mix(in oklab, var(--fenrir-bg-cyan-950) 60%, transparent);
   padding-block: 0.125rem;
   font-family: var(--font-mono);
   font-size: var(--aa-font-size);
-  color: oklch(86.5% 0.127 207.078deg);
+  color: var(--fenrir-text-cyan-300);
 }
 
 .carrier-row {
@@ -778,7 +778,7 @@
   flex-direction: column;
   justify-content: space-between;
   border-radius: 0.5rem;
-  background-color: color-mix(in oklab, oklch(12.9% 0.042 264.695deg) 40%, transparent);
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-950) 40%, transparent);
 }
 
 @media (width >= 40rem) {
@@ -799,7 +799,7 @@
   width: 3rem;
   flex-shrink: 0;
   border-radius: 0.5rem;
-  background-color: oklch(12.9% 0.042 264.695deg);
+  background-color: var(--fenrir-bg-slate-950);
   object-fit: contain;
   padding: 0.125rem;
 }
@@ -812,8 +812,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 0.5rem;
-  background-color: color-mix(in oklab, oklch(27.9% 0.041 260.031deg) 80%, transparent);
-  color: oklch(78.9% 0.154 211.53deg);
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-800) 80%, transparent);
+  color: var(--fenrir-text-cyan-400);
 }
 
 .carrier-fallback-icon {
@@ -829,7 +829,7 @@
   font-family: var(--font-mono);
   font-size: var(--aa-font-size);
   letter-spacing: 0.05em;
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
   text-transform: uppercase;
 }
 
@@ -841,7 +841,7 @@
   line-height: calc(10 / 7);
   font-weight: 700;
   letter-spacing: 0.025em;
-  color: rgb(255 255 255);
+  color: var(--fenrir-text-white);
 }
 
 @media (width >= 40rem) {
@@ -855,7 +855,7 @@
   margin-top: 0.125rem;
   font-family: var(--font-mono);
   font-size: var(--aa-font-size);
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 .contract-grid {
@@ -863,7 +863,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-top-style: solid;
   border-top-width: 1px;
-  border-color: color-mix(in oklab, oklch(27.9% 0.041 260.031deg) 80%, transparent);
+  border-color: color-mix(in oklab, var(--fenrir-border-slate-800) 80%, transparent);
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: calc(4 / 3);
@@ -879,7 +879,7 @@
   margin-bottom: 0.125rem;
   display: block;
   font-size: var(--aa-font-size);
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
   text-transform: uppercase;
 }
 
@@ -889,21 +889,21 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: 500;
-  color: oklch(92.9% 0.013 255.508deg);
+  color: var(--fenrir-text-slate-200);
 }
 
 .contract-value-plain {
   display: block;
   font-weight: 500;
-  color: oklch(92.9% 0.013 255.508deg);
+  color: var(--fenrir-text-slate-200);
 }
 
 .contract-value-cyan {
   display: block;
   font-weight: 700;
-  color: oklch(86.5% 0.127 207.078deg);
+  color: var(--fenrir-text-cyan-300);
 }
 
 .contract-rush-text {
-  color: oklch(87.9% 0.169 91.605deg);
+  color: var(--fenrir-text-amber-300);
 }
