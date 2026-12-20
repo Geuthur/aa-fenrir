@@ -104,7 +104,7 @@ export default function Administration() {
   if (inspectId !== null && !Number.isNaN(inspectId)) {
     return (
       <main className="aa-react aa-admin mt-4">
-        <Card className="bg-dark">
+        <Card className="fenrir-admin-card">
           <Card.Body>
             {header}
             <AdministrationInspectionView
@@ -119,7 +119,7 @@ export default function Administration() {
 
   return (
     <main className="aa-react aa-admin mt-4">
-      <Card className="bg-dark">
+      <Card className="fenrir-admin-card">
         <Card.Body>
           {header}
 
