@@ -35,7 +35,7 @@
 }
 
 .pill-active {
-  background-color: oklch(60.9% 0.126 221.723deg) !important;
+  background-color: oklch(52% 0.105 223.128deg) !important;
   color: rgb(255 255 255) !important;
   box-shadow: 0 0 10px rgb(6 182 212 / 30%);
 }

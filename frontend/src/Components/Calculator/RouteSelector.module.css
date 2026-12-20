@@ -53,7 +53,7 @@
 }
 
 .title-heading {
-  font-family: 'Chakra Petch', -apple-system, sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 1.125rem;
   line-height: calc(14 / 9);
   font-weight: 700;
@@ -124,7 +124,7 @@
   align-items: center;
   gap: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   letter-spacing: 0.05em;
   color: oklch(86.9% 0.022 252.894deg);
   text-transform: uppercase;
@@ -172,7 +172,7 @@
   align-items: center;
   gap: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   color: oklch(70.4% 0.04 256.788deg);
   text-transform: uppercase;
 }
@@ -238,7 +238,7 @@
 }
 
 .preset-pill-sub {
-  font-size: 10px;
+  font-size: var(--aa-font-size);
   color: oklch(70.4% 0.04 256.788deg);
 }
 
@@ -272,7 +272,7 @@
 }
 
 .configure-btn-text {
-  font-size: 10px;
+  font-size: var(--aa-font-size);
   text-transform: uppercase;
 }
 
@@ -323,7 +323,7 @@
   align-items: center;
   gap: 0.375rem;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   letter-spacing: 0.05em;
   color: oklch(86.9% 0.022 252.894deg);
   text-transform: uppercase;
@@ -350,7 +350,7 @@
   padding-inline: 0.5rem;
   padding-block: 0.125rem;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--aa-font-size);
 }
 
 .dropdown-wrapper {
@@ -374,7 +374,7 @@
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
-  font-family: 'Chakra Petch', -apple-system, sans-serif;
+  font-family: system-ui, sans-serif;
   background-color: rgb(12 16 24) !important;
   border: 1px solid rgb(51 65 85) !important;
 
@@ -469,7 +469,7 @@
 }
 
 .system-item-region {
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   color: oklch(86.9% 0.022 252.894deg);
 }
 
@@ -480,7 +480,7 @@
   padding-inline: 0.375rem;
   padding-block: 0.125rem;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--aa-font-size);
 }
 
 .station-wrapper {
@@ -491,7 +491,7 @@
   margin-bottom: 0.25rem;
   display: block;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--aa-font-size);
   color: oklch(86.9% 0.022 252.894deg);
   text-transform: uppercase;
 }
@@ -559,8 +559,8 @@
   margin-top: 0.25rem;
   display: none;
   font-family: var(--font-mono);
-  font-size: 10px;
-  color: oklch(55.4% 0.046 257.417deg);
+  font-size: var(--aa-font-size);
+  color: oklch(70.4% 0.04 256.788deg);
   text-transform: uppercase;
 }
 
@@ -598,7 +598,7 @@
 .telemetry-label {
   display: block;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--aa-font-size);
   color: oklch(86.9% 0.022 252.894deg);
   text-transform: uppercase;
 }

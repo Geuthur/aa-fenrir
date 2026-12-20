@@ -44,7 +44,7 @@
 }
 
 .title-heading {
-  font-family: 'Chakra Petch', -apple-system, sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 1.125rem;
   line-height: calc(14 / 9);
   font-weight: 700;
@@ -63,7 +63,7 @@
   align-items: center;
   gap: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   letter-spacing: 0.05em;
   color: oklch(70.4% 0.04 256.788deg);
   text-transform: uppercase;
@@ -111,7 +111,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   font-weight: 500;
   color: oklch(92.9% 0.013 255.508deg);
 }
@@ -122,9 +122,9 @@
   justify-content: space-between;
   gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--aa-font-size);
   white-space: nowrap;
-  color: oklch(55.4% 0.046 257.417deg);
+  color: oklch(70.4% 0.04 256.788deg);
 }
 
 /* Main Inputs (Volume & Collateral) */
@@ -253,7 +253,7 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: calc(4 / 3);
-  color: oklch(55.4% 0.046 257.417deg);
+  color: var(--aa-text-tertiary);
 }
 
 .capacity-container {
@@ -266,7 +266,7 @@
   align-items: center;
   justify-content: space-between;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   color: oklch(70.4% 0.04 256.788deg);
 }
 
@@ -309,7 +309,7 @@
 .error-text {
   margin-top: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   color: oklch(70.4% 0.191 22.216deg);
 }
 
@@ -326,7 +326,7 @@
   padding-inline: 0.5rem;
   padding-block: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--aa-font-size);
   white-space: nowrap;
   transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -404,7 +404,7 @@
 
 .perk-icon-inactive {
   background-color: oklch(27.9% 0.041 260.031deg);
-  color: oklch(55.4% 0.046 257.417deg);
+  color: oklch(70.4% 0.04 256.788deg);
 }
 
 .perk-icon {
@@ -421,7 +421,7 @@
 }
 
 .perk-subtitle {
-  font-size: 10px;
+  font-size: var(--aa-font-size);
   color: oklch(70.4% 0.04 256.788deg);
 }
 
@@ -495,7 +495,7 @@
 .perk-subtitle-disabled {
   margin-top: 0.125rem;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   color: color-mix(in oklab, oklch(81% 0.117 11.638deg) 80%, transparent);
 }
 

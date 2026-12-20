@@ -12,7 +12,7 @@
 }
 
 .label {
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   font-family: var(--font-mono);
   color: oklch(70.4% 0.04 256.788deg) !important;
   text-transform: uppercase;
@@ -39,7 +39,7 @@
 }
 
 .hint {
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   font-family: var(--font-mono);
   margin-top: 0.125rem;
 }
