@@ -36,6 +36,7 @@ Section Order:
 ### Changed
 
 - No text below 12px, system font instead of a font that was never loaded
+- Frontend: aa-geuthur-react 2.1.0, more contrast for small texts, tables can be sorted with the keyboard
 
 ## [1.2.0] - 2026-12-20
 
