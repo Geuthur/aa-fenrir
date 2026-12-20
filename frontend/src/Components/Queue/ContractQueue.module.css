@@ -86,7 +86,7 @@
 .status-pending {
   background-color: color-mix(in oklab, oklch(76.9% 0.188 70.08deg) 15%, transparent) !important;
   color: var(--fenrir-cell-amber) !important;
-  border-color: color-mix(in oklab, oklch(76.9% 0.188 70.08deg) 30%, transparent) !important;
+  border-color: color-mix(in oklab, var(--fenrir-border-amber-500) 30%, transparent) !important;
 }
 
 .status-progress {
@@ -98,13 +98,13 @@
 .status-finished {
   background-color: color-mix(in oklab, oklch(69.6% 0.17 162.48deg) 15%, transparent) !important;
   color: var(--fenrir-cell-emerald) !important;
-  border-color: color-mix(in oklab, oklch(69.6% 0.17 162.48deg) 30%, transparent) !important;
+  border-color: color-mix(in oklab, var(--fenrir-border-emerald-500) 30%, transparent) !important;
 }
 
 .status-failed {
   background-color: color-mix(in oklab, oklch(64.5% 0.246 16.439deg) 15%, transparent) !important;
   color: var(--fenrir-cell-rose) !important;
-  border-color: color-mix(in oklab, oklch(64.5% 0.246 16.439deg) 30%, transparent) !important;
+  border-color: color-mix(in oklab, var(--fenrir-border-rose-500) 30%, transparent) !important;
 }
 
 .status-other {
@@ -114,7 +114,7 @@
 }
 
 .toolbar {
-  background-color: color-mix(in oklab, oklch(27.9% 0.041 260.031deg) 80%, transparent) !important;
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-800) 80%, transparent) !important;
   border-radius: 0.75rem;
   display: flex;
   flex-direction: column;
@@ -134,7 +134,7 @@
 .search-icon {
   width: 1rem;
   height: 1rem;
-  color: oklch(70.4% 0.04 256.788deg) !important;
+  color: var(--fenrir-text-slate-400) !important;
   position: absolute;
   left: 0.75rem;
   top: 0.625rem;
@@ -146,15 +146,15 @@
   font-size: 0.75rem;
   line-height: calc(4 / 3);
   font-family: var(--font-mono);
-  background-color: oklch(20.8% 0.042 265.755deg) !important;
-  border-color: oklch(37.2% 0.044 257.287deg) !important;
+  background-color: var(--fenrir-bg-slate-900) !important;
+  border-color: var(--fenrir-border-slate-700) !important;
   border-radius: 0.5rem;
-  color: oklch(92.9% 0.013 255.508deg) !important;
+  color: var(--fenrir-text-slate-200) !important;
 }
 
 .search-input:focus {
   outline-style: none;
-  border-color: oklch(71.5% 0.143 215.221deg) !important;
+  border-color: var(--fenrir-border-cyan-500) !important;
 }
 
 .new-quote-button {

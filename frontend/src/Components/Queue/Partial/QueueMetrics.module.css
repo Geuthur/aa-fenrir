@@ -4,7 +4,7 @@
 }
 
 .card {
-  background-color: color-mix(in oklab, oklch(27.9% 0.041 260.031deg) 80%, transparent) !important;
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-800) 80%, transparent) !important;
   border-radius: 0.75rem;
   display: flex;
   align-items: center;
@@ -14,7 +14,7 @@
 .label {
   font-size: var(--aa-font-size);
   font-family: var(--font-mono);
-  color: oklch(70.4% 0.04 256.788deg) !important;
+  color: var(--fenrir-text-slate-400) !important;
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -27,15 +27,15 @@
 }
 
 .value-white {
-  color: rgb(255 255 255) !important;
+  color: var(--fenrir-text-white) !important;
 }
 
 .value-cyan {
-  color: oklch(86.5% 0.127 207.078deg) !important;
+  color: var(--fenrir-text-cyan-300) !important;
 }
 
 .value-amber {
-  color: oklch(87.9% 0.169 91.605deg) !important;
+  color: var(--fenrir-text-amber-300) !important;
 }
 
 .hint {
@@ -45,11 +45,11 @@
 }
 
 .hint-cyan {
-  color: oklch(78.9% 0.154 211.53deg) !important;
+  color: var(--fenrir-text-cyan-400) !important;
 }
 
 .hint-slate {
-  color: oklch(70.4% 0.04 256.788deg) !important;
+  color: var(--fenrir-text-slate-400) !important;
 }
 
 .icon-box {
@@ -57,21 +57,21 @@
 }
 
 .icon-cyan {
-  background-color: color-mix(in oklab, oklch(30.2% 0.056 229.695deg) 40%, transparent) !important;
-  border-color: color-mix(in oklab, oklch(71.5% 0.143 215.221deg) 30%, transparent) !important;
-  color: oklch(78.9% 0.154 211.53deg) !important;
+  background-color: color-mix(in oklab, var(--fenrir-bg-cyan-950) 40%, transparent) !important;
+  border-color: color-mix(in oklab, var(--fenrir-border-cyan-500) 30%, transparent) !important;
+  color: var(--fenrir-text-cyan-400) !important;
 }
 
 .icon-blue {
-  background-color: color-mix(in oklab, oklch(28.2% 0.091 267.935deg) 40%, transparent) !important;
-  border-color: color-mix(in oklab, oklch(62.3% 0.214 259.815deg) 30%, transparent) !important;
-  color: oklch(70.7% 0.165 254.624deg) !important;
+  background-color: color-mix(in oklab, var(--fenrir-bg-blue-950) 40%, transparent) !important;
+  border-color: color-mix(in oklab, var(--fenrir-border-blue-500) 30%, transparent) !important;
+  color: var(--fenrir-text-blue-400) !important;
 }
 
 .icon-amber {
-  background-color: color-mix(in oklab, oklch(27.9% 0.077 45.635deg) 40%, transparent) !important;
-  border-color: color-mix(in oklab, oklch(76.9% 0.188 70.08deg) 30%, transparent) !important;
-  color: oklch(82.8% 0.189 84.429deg) !important;
+  background-color: color-mix(in oklab, var(--fenrir-bg-amber-950) 40%, transparent) !important;
+  border-color: color-mix(in oklab, var(--fenrir-border-amber-500) 30%, transparent) !important;
+  color: var(--fenrir-text-amber-400) !important;
 }
 
 .icon {

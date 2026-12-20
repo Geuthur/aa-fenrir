@@ -1,5 +1,5 @@
 .container {
-  background-color: color-mix(in oklab, oklch(20.8% 0.042 265.755deg) 80%, transparent) !important;
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-900) 80%, transparent) !important;
   border-radius: 0.75rem;
   display: flex;
   flex-direction: column;
@@ -16,7 +16,7 @@
 .filter-icon {
   width: 1rem;
   height: 1rem;
-  color: oklch(70.4% 0.04 256.788deg) !important;
+  color: var(--fenrir-text-slate-400) !important;
   margin-right: 0.25rem;
   flex-shrink: 0;
 }
@@ -41,13 +41,13 @@
 }
 
 .pill-inactive {
-  background-color: oklch(20.8% 0.042 265.755deg) !important;
-  color: oklch(70.4% 0.04 256.788deg) !important;
-  border-color: oklch(27.9% 0.041 260.031deg) !important;
+  background-color: var(--fenrir-bg-slate-900) !important;
+  color: var(--fenrir-text-slate-400) !important;
+  border-color: var(--fenrir-border-slate-800) !important;
 }
 
 .pill-inactive:hover {
-  color: oklch(92.9% 0.013 255.508deg) !important;
+  color: var(--fenrir-text-slate-200) !important;
 }
 
 @media (width >= 48rem) {
