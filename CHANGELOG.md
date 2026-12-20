@@ -28,9 +28,15 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [1.2.0] - 2026-12-20
+
 ### Fixed
 
-- [FIX] Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
+- Weblate project slug in `.make/config.ini` is `allianceauth` (was `alliance-auth`), so `Report-Msgid-Bugs-To` in the translation files points to the right Weblate page
+
+### Changed
+
+- Frontend: aa-geuthur-react 2.0.1, the language files are revalidated on every page load, so new translations show up without a hard reload
 
 ## [1.1.1] - 2026-12-13
 
@@ -236,4 +242,5 @@ Section Order:
 [1.0.0]: https://github.com/Geuthur/aa-fenrir/compare/v0.0.1...v1.0.0 "v1.0.0"
 [1.1.0]: https://github.com/Geuthur/aa-fenrir/compare/v1.0.0...v1.1.0 "v1.1.0"
 [1.1.1]: https://github.com/Geuthur/aa-fenrir/compare/v1.1.0...v1.1.1 "v1.1.1"
-[in development]: https://github.com/Geuthur/aa-fenrir/compare/v1.1.1...HEAD "In Development"
+[1.2.0]: https://github.com/Geuthur/aa-fenrir/compare/v1.1.1...v1.2.0 "v1.2.0"
+[in development]: https://github.com/Geuthur/aa-fenrir/compare/v1.2.0...HEAD "In Development"
