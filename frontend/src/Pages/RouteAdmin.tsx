@@ -359,7 +359,7 @@ export default function RouteAdmin() {
         {activeTab === 'routes' && (
           <div>
             {/* Filter and Search Bar */}
-            <div className={`fenrir-gradient fenrir-border-500 p-4 shadow-lg gap-4 ${styles.toolbar}`}>
+            <div className={`fenrir-card fenrir-border-500 p-4 shadow-lg gap-4 ${styles.toolbar}`}>
               {/* Service Type Filter Pills */}
               <div className={`d-flex align-items-center overflow-x-auto pb-1 ${styles.pills}`}>
                 {[
@@ -470,7 +470,7 @@ export default function RouteAdmin() {
         {activeTab === 'systems' && (
           <div>
             {/* Search & Add Action Bar */}
-            <div className={`fenrir-gradient fenrir-border-500 p-4 shadow-lg gap-4 ${styles.toolbar}`}>
+            <div className={`fenrir-card fenrir-border-500 p-4 shadow-lg gap-4 ${styles.toolbar}`}>
               <div className={`${styles.search} ${styles.searchWide}`}>
                 <Search className={styles.searchIcon} />
                 <Form.Control

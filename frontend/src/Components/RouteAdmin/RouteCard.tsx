@@ -51,10 +51,10 @@ export function RouteCard({
   );
 
   return (
-    <div className={`${styles.routeCard} fenrir-gradient fenrir-border-500`}>
+    <div className={`${styles.routeCard} fenrir-card fenrir-border-500`}>
       <div>
         <div className="d-flex align-items-start justify-content-between gap-2 mb-2">
-          <h3 className={`font-eve fw-bold text-white ${styles.name}`}>{preset.name}</h3>
+          <h3 className={`font-eve fw-bold ${styles.name}`}>{preset.name}</h3>
           <ServiceBadge serviceType={preset.service_type} />
         </div>
 
@@ -67,7 +67,7 @@ export function RouteCard({
         <div className={`gap-2 p-3 border ${styles.stats}`}>
           <div>
             <span className={`text-uppercase d-block ${styles.statLabel}`}>{t('Base Fee')}</span>
-            <span className="text-white fw-bold">{formatIskCompact(preset.base_fee)}</span>
+            <span className={`fw-bold ${styles.valueWhite}`}>{formatIskCompact(preset.base_fee)}</span>
           </div>
           <div>
             <span className={`text-uppercase d-block ${styles.statLabel}`}>{t('Volume Rate')}</span>

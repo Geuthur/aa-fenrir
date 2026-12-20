@@ -6,8 +6,8 @@
   border-radius: 0.75rem;
   border-width: 1px;
   border-style: solid;
-  border-color: oklch(27.9% 0.041 260.031deg);
-  background-color: rgb(17 23 36);
+  border-color: var(--fenrir-border-slate-800);
+  background-color: var(--fenrir-bg-card);
   padding: 1.25rem;
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
@@ -20,11 +20,12 @@
 
 @media (hover: hover) {
   .route-card:hover {
-    border-color: oklch(37.2% 0.044 257.287deg);
+    border-color: var(--fenrir-border-slate-700);
   }
 }
 
 .name {
+  color: var(--fenrir-text-white) !important;
   font-size: 1rem;
   line-height: 1.5;
 }
@@ -36,23 +37,23 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: calc(1 / 0.75);
-  color: oklch(70.4% 0.04 256.788deg) !important;
+  color: var(--fenrir-text-slate-400) !important;
 }
 
 .origin {
-  color: oklch(78.9% 0.154 211.53deg) !important;
+  color: var(--fenrir-text-cyan-400) !important;
 }
 
 .destination {
-  color: oklch(67.3% 0.182 276.935deg) !important;
+  color: var(--fenrir-text-indigo-400) !important;
 }
 
 .stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   border-radius: 0.5rem;
-  border-color: color-mix(in oklab, oklch(27.9% 0.041 260.031deg) 80%, transparent) !important;
-  background-color: color-mix(in oklab, oklch(20.8% 0.042 265.755deg) 60%, transparent) !important;
+  border-color: color-mix(in oklab, var(--fenrir-border-slate-800) 80%, transparent) !important;
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-900) 60%, transparent) !important;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: calc(1 / 0.75);
@@ -60,19 +61,23 @@
 
 .stat-label {
   font-size: var(--aa-font-size);
-  color: oklch(70.4% 0.04 256.788deg) !important;
+  color: var(--fenrir-text-slate-400) !important;
 }
 
 .value-cyan {
-  color: oklch(86.5% 0.127 207.078deg) !important;
+  color: var(--fenrir-text-cyan-300) !important;
 }
 
 .value-slate {
-  color: oklch(86.9% 0.022 252.894deg) !important;
+  color: var(--fenrir-text-slate-300) !important;
+}
+
+.value-white {
+  color: var(--fenrir-text-white) !important;
 }
 
 .value-amber {
-  color: oklch(87.9% 0.169 91.605deg) !important;
+  color: var(--fenrir-text-amber-300) !important;
 }
 
 .footer {
@@ -92,7 +97,7 @@
 
 .danger-label {
   font-size: var(--aa-font-size);
-  color: oklch(70.4% 0.04 256.788deg) !important;
+  color: var(--fenrir-text-slate-400) !important;
 }
 
 .status-ok,
@@ -102,11 +107,11 @@
 }
 
 .status-ok {
-  color: oklch(76.5% 0.177 163.223deg) !important;
+  color: var(--fenrir-text-emerald-400) !important;
 }
 
 .status-warn {
-  color: oklch(82.8% 0.189 84.429deg) !important;
+  color: var(--fenrir-text-amber-400) !important;
 }
 
 .icon {
@@ -116,9 +121,9 @@
 
 .edit-button {
   padding-inline: 0.625rem;
-  background-color: color-mix(in oklab, oklch(30.2% 0.056 229.695deg) 40%, transparent) !important;
-  border-color: color-mix(in oklab, oklch(71.5% 0.143 215.221deg) 40%, transparent) !important;
-  color: oklch(86.5% 0.127 207.078deg) !important;
+  background-color: color-mix(in oklab, var(--fenrir-bg-cyan-950) 40%, transparent) !important;
+  border-color: color-mix(in oklab, var(--fenrir-border-cyan-500) 40%, transparent) !important;
+  color: var(--fenrir-text-cyan-300) !important;
   font-size: 0.75rem;
   line-height: calc(1 / 0.75);
   transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
@@ -128,7 +133,7 @@
 
 @media (hover: hover) {
   .edit-button:hover {
-    background-color: color-mix(in oklab, oklch(39.8% 0.07 227.392deg) 60%, transparent) !important;
+    background-color: color-mix(in oklab, var(--fenrir-bg-cyan-900) 60%, transparent) !important;
   }
 }
 
@@ -145,9 +150,9 @@
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
-  background-color: rgb(69 10 10 / 40%) !important;
-  border: 1px solid rgb(239 68 68 / 40%) !important;
-  color: rgb(252 165 165) !important;
+  background-color: color-mix(in srgb, var(--fenrir-bg-red-950-srgb) 40%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--fenrir-border-red-500-srgb) 40%, transparent) !important;
+  color: var(--fenrir-text-red-300-srgb) !important;
 }
 
 .delete-button:disabled {
@@ -155,7 +160,7 @@
 }
 
 .delete-button:hover {
-  background-color: rgb(127 29 29 / 60%) !important;
-  border-color: rgb(239 68 68 / 80%) !important;
-  color: rgb(254 242 242) !important;
+  background-color: color-mix(in srgb, var(--fenrir-bg-red-900-srgb) 60%, transparent) !important;
+  border-color: color-mix(in srgb, var(--fenrir-border-red-500-srgb) 80%, transparent) !important;
+  color: var(--fenrir-text-red-50-srgb) !important;
 }

@@ -21,11 +21,11 @@ export function RouteAdminHeader({ onCreateClick, onAddSystemClick }: RouteAdmin
   const { t } = useTranslation();
 
   return (
-    <div className={styles.routeAdminHeader + " my-4 fenrir-gradient fenrir-border-500"}>
+    <div className={styles.routeAdminHeader + " my-4 fenrir-card fenrir-border-500"}>
       <div>
         <div className="d-flex align-items-center gap-2">
           <RouteIcon className={styles.titleIcon} />
-          <h1 className={`font-eve fw-bold text-white ${styles.title}`}>
+          <h1 className={`font-eve fw-bold ${styles.title}`}>
             {t('ROUTE & SYSTEM MANAGEMENT')}
           </h1>
         </div>

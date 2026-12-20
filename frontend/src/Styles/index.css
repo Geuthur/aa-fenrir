@@ -29,12 +29,18 @@
     --fenrir-bg-amber-950: oklch(27.9% 0.077 45.635deg);
     --fenrir-bg-black: rgb(0 0 0);
     --fenrir-bg-blue-950: oklch(28.2% 0.091 267.935deg);
+    --fenrir-bg-card: rgb(17 23 36);
+    --fenrir-bg-count: color-mix(in oklab, rgb(0 0 0) 40%, transparent);
+    --fenrir-bg-cyan-900: oklch(39.8% 0.07 227.392deg);
     --fenrir-bg-cyan-950: oklch(30.2% 0.056 229.695deg);
     --fenrir-bg-emerald-900: oklch(37.8% 0.077 168.94deg);
     --fenrir-bg-emerald-950: oklch(26.2% 0.051 172.552deg);
     --fenrir-bg-field: rgb(12 16 24);
     --fenrir-bg-orange-950: oklch(26.6% 0.079 36.259deg);
+    --fenrir-bg-red-900: oklch(39.6% 0.141 25.723deg);
+    --fenrir-bg-red-900-srgb: rgb(127 29 29);
     --fenrir-bg-red-950: oklch(25.8% 0.092 26.042deg);
+    --fenrir-bg-red-950-srgb: rgb(69 10 10);
     --fenrir-bg-rose-900: oklch(41% 0.159 10.272deg);
     --fenrir-bg-rose-950: oklch(27.1% 0.105 12.094deg);
     --fenrir-bg-slate-700-srgb: rgb(51 65 85);
@@ -58,6 +64,7 @@
     --fenrir-border-orange-500: oklch(70.5% 0.213 47.604deg);
     --fenrir-border-panel: rgb(6 182 212 / 50%);
     --fenrir-border-red-500: oklch(63.7% 0.237 25.331deg);
+    --fenrir-border-red-500-srgb: rgb(239 68 68);
     --fenrir-border-rose-500: oklch(64.5% 0.246 16.439deg);
     --fenrir-border-slate-500-srgb: rgb(100 116 139);
     --fenrir-border-slate-700: oklch(37.2% 0.044 257.287deg);
@@ -65,8 +72,13 @@
     --fenrir-border-slate-800: oklch(27.9% 0.041 260.031deg);
     --fenrir-border-teal-500: oklch(70.4% 0.14 182.503deg);
     --fenrir-border-white: rgb(255 255 255);
+    --fenrir-text-indigo-400: oklch(67.3% 0.182 276.935deg);
+    --fenrir-text-red-300-srgb: rgb(252 165 165);
+    --fenrir-text-red-50-srgb: rgb(254 242 242);
     --fenrir-card-border: rgb(15 23 42);
     --fenrir-card-border-hover: rgb(51 65 85);
+    --fenrir-admin-card-bg: rgb(var(--bs-dark-rgb));
+    --fenrir-settings-header-bg: rgb(var(--bs-primary-rgb));
     --fenrir-card-image: linear-gradient(to right in oklab, oklch(37.2% 0.044 257.287deg), oklch(27.9% 0.041 260.031deg));
     --fenrir-text-amber-300: oklch(87.9% 0.169 91.605deg);
     --fenrir-text-amber-400: oklch(82.8% 0.189 84.429deg);
@@ -109,12 +121,24 @@ html[data-bs-theme="light"] {
     --fenrir-cell-emerald: oklch(43.2% 0.095 166.913deg);
     --fenrir-cell-rose: oklch(45.5% 0.188 13.697deg);
     --fenrir-bg-blue-950: oklch(90% 0.07 262deg);
+    --fenrir-bg-card: rgb(255 255 255);
+    --fenrir-bg-count: rgb(0 0 0 / 8%);
+    --fenrir-bg-cyan-900: oklch(90% 0.1 222deg);
+    --fenrir-bg-red-900: oklch(86% 0.09 25deg);
+    --fenrir-bg-red-900-srgb: oklch(90% 0.1 25deg);
+    --fenrir-bg-red-950-srgb: oklch(90% 0.07 25deg);
     --fenrir-border-blue-500: oklch(60% 0.20 262deg);
+    --fenrir-border-red-500-srgb: oklch(60% 0.20 25deg);
+    --fenrir-text-indigo-400: oklch(45% 0.2 277deg);
+    --fenrir-text-red-300-srgb: oklch(45% 0.17 25deg);
+    --fenrir-text-red-50-srgb: oklch(45% 0.17 25deg);
 
     /* Outer cards */
     --fenrir-card-image: linear-gradient(rgb(255 255 255), rgb(255 255 255));
     --fenrir-card-border: rgb(203 213 225);
     --fenrir-card-border-hover: rgb(148 163 184);
+    --fenrir-admin-card-bg: var(--bs-body-bg);
+    --fenrir-settings-header-bg: var(--bs-tertiary-bg);
     --fenrir-bg-amber-950: oklch(90% 0.07 70deg);
     --fenrir-bg-black: rgb(203 213 225);
     --fenrir-bg-cyan-950: oklch(90% 0.07 222deg);
@@ -629,6 +653,14 @@ html[data-bs-theme="light"] .modal-content.aa-react {
     background-image: var(--fenrir-card-image);
 }
 
+.fenrir-admin-card {
+    background-color: var(--fenrir-admin-card-bg);
+}
+
+.fenrir-settings-header {
+    background-color: var(--fenrir-settings-header-bg);
+}
+
 /* Flatly: the border of an unchecked box and the Bootstrap text and badge colours are too pale on white */
 :is(html[data-theme="flatly"], html[data-bs-theme="light"]) .fenrir-card .form-check-input:not(:checked) {
     border-color: rgb(148 163 184);
@@ -660,10 +692,6 @@ html[data-bs-theme="light"] .modal-content.aa-react {
 
 :is(html[data-theme="flatly"], html[data-bs-theme="light"]) :is(.fenrir-badge, .modal-content.aa-react .badge, .aa-admin .badge).bg-secondary {
     background-color: rgb(84 99 115) !important;
-}
-
-.fenrir-gradient {
-    background-image: linear-gradient(to right in oklab, oklch(37.2% 0.044 257.287deg), oklch(27.9% 0.041 260.031deg));
 }
 
 .font-eve {

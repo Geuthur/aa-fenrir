@@ -37,7 +37,7 @@ function Settings() {
     return (
         <main className="mt-4">
             <section className="card" aria-labelledby="settings-heading">
-                <div className="card-header bg-primary rounded">
+                <div className="card-header fenrir-settings-header rounded">
                     <h2 id="settings-heading" className="fs-6 fw-normal">{t("User Settings")}</h2>
                 </div>
                 <div className="card-body">
