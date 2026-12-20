@@ -17,6 +17,13 @@
     --aa-panel-border: rgb(52 52 57);
     --aa-table-footer-bg: rgb(11 14 20);
     --aa-scrollbar-thumb: rgb(71 85 105);
+
+    /* Values in the cells of the contract queue, readable on the table of each theme */
+    --fenrir-cell-accent: oklch(86.5% 0.127 207.078deg);
+    --fenrir-cell-amber: oklch(87.9% 0.169 91.605deg);
+    --fenrir-cell-purple: oklch(82.7% 0.119 306.383deg);
+    --fenrir-cell-emerald: oklch(84.5% 0.143 164.978deg);
+    --fenrir-cell-rose: oklch(81% 0.117 11.638deg);
 }
 
 /* ═══ Flatly (Light Theme) Overrides ══════════════════════════════════════════════ */
@@ -25,6 +32,11 @@ html[data-bs-theme="light"] {
     --aa-panel-border: var(--bs-border-color, rgb(222 226 230));
     --aa-table-footer-bg: var(--bs-tertiary-bg, rgb(236 240 241));
     --aa-scrollbar-thumb: rgb(149 165 166);
+    --fenrir-cell-accent: oklch(45% 0.085 224.283deg);
+    --fenrir-cell-amber: oklch(47.3% 0.137 46.201deg);
+    --fenrir-cell-purple: oklch(49.6% 0.265 301.924deg);
+    --fenrir-cell-emerald: oklch(43.2% 0.095 166.913deg);
+    --fenrir-cell-rose: oklch(45.5% 0.188 13.697deg);
 }
 
 /* ═══ Darkly (Dark Theme) Overrides ══════════════════════════════════════════════ */
@@ -33,6 +45,11 @@ html[data-bs-theme="dark"] {
     --aa-panel-border: rgb(52 52 57);
     --aa-table-footer-bg: rgb(11 14 20);
     --aa-scrollbar-thumb: rgb(71 85 105);
+    --fenrir-cell-accent: oklch(86.5% 0.127 207.078deg);
+    --fenrir-cell-amber: oklch(87.9% 0.169 91.605deg);
+    --fenrir-cell-purple: oklch(82.7% 0.119 306.383deg);
+    --fenrir-cell-emerald: oklch(84.5% 0.143 164.978deg);
+    --fenrir-cell-rose: oklch(81% 0.117 11.638deg);
 }
 
 /* Both properties inherit, so this covers the inner scroll areas of the app (pages and modals) */
@@ -67,11 +84,11 @@ html[data-bs-theme="dark"] {
 
 .aa-react:where(.aa-admin, .modal-content) .btn-primary {
     background-color: var(--aa-color-blue);
-    color: var(--aa-color-white-light);
+    color: var(--aa-color-white);
 }
 
 .aa-react:where(.aa-admin, .modal-content) .btn-primary:hover:not(:disabled) {
-    background-color: var(--aa-color-blue-light);
+    background-color: color-mix(in srgb, var(--aa-color-blue) 85%, var(--aa-color-black));
     color: var(--aa-color-white);
     border-color: var(--aa-color-blue-light);
 }
@@ -84,24 +101,24 @@ html[data-bs-theme="dark"] {
 
 .aa-react:where(.aa-admin, .modal-content) .btn-secondary:hover:not(:disabled) {
     background-color: var(--aa-color-grey-light);
-    color: var(--aa-color-white);
+    color: var(--aa-text-title);
     border-color: var(--aa-color-grey-light);
 }
 
 .aa-react:where(.aa-admin, .modal-content) .btn-success {
-    background-color: var(--aa-color-emerald-dark);
-    color: var(--aa-color-emerald-light);
+    background-color: var(--aa-bg-emerald);
+    color: color-mix(in srgb, var(--aa-color-emerald-light) 70%, var(--aa-color-white));
     border-color: var(--aa-color-emerald);
 }
 
 .aa-react:where(.aa-admin, .modal-content) .btn-success:hover:not(:disabled) {
     background-color: var(--aa-color-emerald);
-    color: var(--aa-color-white);
+    color: var(--aa-color-black);
     border-color: var(--aa-color-emerald);
 }
 
 .aa-react:where(.aa-admin, .modal-content) .btn-warning {
-    background-color: var(--aa-color-amber-dark);
+    background-color: var(--aa-bg-amber);
     color: var(--aa-color-amber-light);
     border-color: var(--aa-border-amber);
 }
@@ -113,7 +130,7 @@ html[data-bs-theme="dark"] {
 }
 
 .aa-react:where(.aa-admin, .modal-content) .btn-danger {
-    background-color: var(--aa-color-rose-dark);
+    background-color: var(--aa-bg-rose);
     color: var(--aa-color-rose-light);
     border-color: var(--aa-border-rose);
 }
@@ -471,7 +488,7 @@ html[data-bs-theme="light"] .modal-content.aa-react {
 }
 
 .font-eve {
-    font-family: 'Chakra Petch', -apple-system, sans-serif;
+    font-family: system-ui, sans-serif;
 }
 
 /* ═══ UTILITIES ═══════════════════════════════════════════════════════════════ */

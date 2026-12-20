@@ -59,8 +59,8 @@
 }
 
 .stat-label {
-  font-size: 10px;
-  color: oklch(55.4% 0.046 257.417deg) !important;
+  font-size: var(--aa-font-size);
+  color: oklch(70.4% 0.04 256.788deg) !important;
 }
 
 .value-cyan {
@@ -91,7 +91,7 @@
 }
 
 .danger-label {
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   color: oklch(70.4% 0.04 256.788deg) !important;
 }
 

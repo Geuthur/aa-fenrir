@@ -53,7 +53,7 @@
 }
 
 .header-title {
-  font-family: 'Chakra Petch', -apple-system, sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 1.125rem;
   line-height: calc(14 / 9);
   font-weight: 700;
@@ -141,7 +141,7 @@
 
 .hero-label {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   letter-spacing: 0.05em;
   color: oklch(70.4% 0.04 256.788deg);
   text-transform: uppercase;
@@ -156,7 +156,7 @@
 }
 
 .hero-amount {
-  font-family: 'Chakra Petch', -apple-system, sans-serif;
+  font-family: system-ui, sans-serif;
   font-size: 1.875rem;
   line-height: 1.2;
   font-weight: 800;
@@ -198,7 +198,7 @@
 .hero-formula {
   margin-top: 0.25rem;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   color: oklch(70.4% 0.04 256.788deg);
 }
 
@@ -277,7 +277,7 @@
   margin-top: 0.25rem;
   display: none;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   color: oklch(80.8% 0.114 19.571deg);
 }
 
@@ -300,13 +300,13 @@
   line-height: calc(4 / 3);
   font-weight: 600;
   border-color: oklch(76.5% 0.177 163.223deg) !important;
-  background-color: oklch(59.6% 0.145 163.225deg) !important;
+  background-color: oklch(50.8% 0.118 165.612deg) !important;
   color: rgb(255 255 255) !important;
   animation: pulse-emerald 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 .apply-preset-btn:hover {
-  background-color: oklch(69.6% 0.17 162.48deg) !important;
+  background-color: oklch(43.2% 0.095 166.913deg) !important;
 }
 
 .apply-preset-icon {
@@ -408,8 +408,8 @@
 }
 
 .tariff-detail-sub {
-  font-size: 11px;
-  color: oklch(55.4% 0.046 257.417deg);
+  font-size: var(--aa-font-size);
+  color: oklch(70.4% 0.04 256.788deg);
 }
 
 .tariff-row-rush {
@@ -535,11 +535,11 @@
 .fatigue-row {
   display: flex;
   justify-content: space-between;
-  font-size: 11px;
+  font-size: var(--aa-font-size);
 }
 
 .fatigue-label {
-  color: oklch(55.4% 0.046 257.417deg);
+  color: oklch(70.4% 0.04 256.788deg);
 }
 
 .fatigue-value {
@@ -610,7 +610,7 @@
 
 .coverage-section-title {
   margin-bottom: 0.25rem;
-  font-size: 10px;
+  font-size: var(--aa-font-size);
   font-weight: 600;
   letter-spacing: 0.025em;
   text-transform: uppercase;
@@ -653,7 +653,7 @@
 }
 
 .coverage-updated {
-  font-size: 10px;
+  font-size: var(--aa-font-size);
   opacity: 0.6;
 }
 
@@ -665,8 +665,8 @@
 .cyno-note {
   margin-top: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 10px;
-  color: oklch(55.4% 0.046 257.417deg);
+  font-size: var(--aa-font-size);
+  color: oklch(70.4% 0.04 256.788deg);
 }
 
 /* Footer Actions */
@@ -708,7 +708,7 @@
   align-items: center;
   gap: 0.5rem;
   border-radius: 0.5rem;
-  background-image: linear-gradient(to right in oklab, oklch(60.9% 0.126 221.723deg), oklch(54.6% 0.245 262.881deg));
+  background-image: linear-gradient(to right in oklab, oklch(52% 0.105 223.128deg), oklch(54.6% 0.245 262.881deg));
   padding-inline: 1rem;
   padding-block: 0.5rem;
   font-size: 0.75rem;
@@ -725,7 +725,7 @@
 }
 
 .step-by-step-btn:hover {
-  background-image: linear-gradient(to right in oklab, oklch(71.5% 0.143 215.221deg), oklch(62.3% 0.214 259.815deg));
+  background-image: linear-gradient(to right in oklab, oklch(45% 0.085 224.283deg), oklch(48.8% 0.243 264.376deg));
   box-shadow: 0 0 20px rgb(6 182 212 / 40%);
 }
 
@@ -760,7 +760,7 @@
 
 .no-subsidy-note {
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   color: color-mix(in oklab, oklch(71.2% 0.194 13.428deg) 90%, transparent);
   font-style: italic;
 }
@@ -769,7 +769,7 @@
   background-color: color-mix(in oklab, oklch(30.2% 0.056 229.695deg) 60%, transparent);
   padding-block: 0.125rem;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--aa-font-size);
   color: oklch(86.5% 0.127 207.078deg);
 }
 
@@ -827,7 +827,7 @@
 
 .carrier-assign-label {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: var(--aa-font-size);
   letter-spacing: 0.05em;
   color: oklch(70.4% 0.04 256.788deg);
   text-transform: uppercase;
@@ -854,7 +854,7 @@
 .carrier-corridor {
   margin-top: 0.125rem;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: var(--aa-font-size);
   color: oklch(70.4% 0.04 256.788deg);
 }
 
@@ -878,8 +878,8 @@
 .contract-label {
   margin-bottom: 0.125rem;
   display: block;
-  font-size: 10px;
-  color: oklch(55.4% 0.046 257.417deg);
+  font-size: var(--aa-font-size);
+  color: oklch(70.4% 0.04 256.788deg);
   text-transform: uppercase;
 }
 

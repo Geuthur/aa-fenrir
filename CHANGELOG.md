@@ -28,6 +28,15 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Fixed
+
+- Contract queue: the values in the table are readable in the light theme
+- More contrast for small labels, active filters and buttons
+
+### Changed
+
+- No text below 12px, system font instead of a font that was never loaded
+
 ## [1.2.0] - 2026-12-20
 
 ### Fixed
