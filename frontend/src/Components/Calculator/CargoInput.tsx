@@ -90,7 +90,7 @@ export function CargoInput({
   };
 
   return (
-    <div className={`${styles.container} fenrir-gradient fenrir-border-700`}>
+    <div className={`${styles.container} fenrir-card fenrir-border-700`}>
       <div className={styles.header}>
         {/* Decorative gradient corner */}
         <div className={styles.cornerGradient} />

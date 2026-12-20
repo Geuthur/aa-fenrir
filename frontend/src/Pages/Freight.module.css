@@ -9,11 +9,11 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: rgb(9 13 20);
+  background: var(--fenrir-bg-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgb(30 41 59);
+  background: var(--fenrir-scrollbar-thumb);
   border-radius: 3px;
 }
 

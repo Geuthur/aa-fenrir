@@ -145,7 +145,7 @@ export function RouteSelector({
       selectedCorridor.danger_level.toLowerCase().trim() === 'safe'
   );
   return (
-    <div className={`${styles.container} fenrir-gradient fenrir-border-700`}>
+    <div className={`${styles.container} fenrir-card fenrir-border-700`}>
       {/* Decorative gradient corner */}
       <div className={styles.cornerGradient} />
 

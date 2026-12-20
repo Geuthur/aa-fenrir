@@ -28,6 +28,10 @@ Section Order:
 
 <!-- Your changes go here -->
 
+### Added
+
+- Calculator: light version for the Flatly theme, Darkly looks as before
+
 ### Fixed
 
 - Contract queue: the values in the table are readable in the light theme

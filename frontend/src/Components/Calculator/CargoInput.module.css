@@ -2,7 +2,7 @@
 .container {
   margin-top: 1rem;
   border-radius: 0.75rem;
-  background-color: color-mix(in oklab, oklch(20.8% 0.042 265.755deg) 80%, transparent);
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-900) 80%, transparent);
   padding: 1.25rem;
   box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
 }
@@ -40,7 +40,7 @@
 .title-icon {
   height: 1.25rem;
   width: 1.25rem;
-  color: oklch(78.9% 0.154 211.53deg);
+  color: var(--fenrir-text-cyan-400);
 }
 
 .title-heading {
@@ -49,7 +49,7 @@
   line-height: calc(14 / 9);
   font-weight: 700;
   letter-spacing: 0.025em;
-  color: rgb(255 255 255);
+  color: var(--fenrir-text-white);
 }
 
 /* Cargo Presets Bar */
@@ -65,14 +65,14 @@
   font-family: var(--font-mono);
   font-size: var(--aa-font-size);
   letter-spacing: 0.05em;
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
   text-transform: uppercase;
 }
 
 .presets-icon {
   height: 0.875rem;
   width: 0.875rem;
-  color: oklch(78.9% 0.154 211.53deg);
+  color: var(--fenrir-text-cyan-400);
 }
 
 .presets-grid {
@@ -90,21 +90,21 @@
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
-  background-color: rgb(15 23 42 / 60%) !important;
-  border: 1px solid rgb(6 182 212 / 50%) !important;
+  background-color: color-mix(in srgb, var(--fenrir-bg-slate-900-srgb) 60%, transparent) !important;
+  border: 1px solid var(--fenrir-border-panel) !important;
 
-  --bs-btn-border-color: rgb(6 182 212 / 50%) !important;
+  --bs-btn-border-color: var(--fenrir-border-panel) !important;
 }
 
 .preset-btn:hover {
-  background-color: rgb(15 23 42 / 90%) !important;
-  border-color: rgb(34 211 238) !important;
+  background-color: color-mix(in srgb, var(--fenrir-bg-slate-900-srgb) 90%, transparent) !important;
+  border-color: var(--fenrir-border-cyan-400-srgb) !important;
 
-  --bs-btn-border-color: rgb(34 211 238) !important;
+  --bs-btn-border-color: var(--fenrir-border-cyan-400-srgb) !important;
 }
 
 .preset-btn:hover .preset-btn-label {
-  color: rgb(103 232 249) !important;
+  color: var(--fenrir-text-cyan-300-srgb) !important;
 }
 
 .preset-btn-label {
@@ -113,7 +113,7 @@
   white-space: nowrap;
   font-size: var(--aa-font-size);
   font-weight: 500;
-  color: oklch(92.9% 0.013 255.508deg);
+  color: var(--fenrir-text-slate-200);
 }
 
 .preset-btn-stats {
@@ -124,7 +124,7 @@
   font-family: var(--font-mono);
   font-size: var(--aa-font-size);
   white-space: nowrap;
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 /* Main Inputs (Volume & Collateral) */
@@ -144,9 +144,9 @@
 .input-card {
   min-width: 0;
   border-radius: 0.5rem;
-  background-color: color-mix(in oklab, oklch(20.8% 0.042 265.755deg) 60%, transparent);
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-900) 60%, transparent);
   padding: 1rem;
-  border: 1px solid rgb(6 182 212 / 50%);
+  border: 1px solid var(--fenrir-border-panel);
 }
 
 .input-card-header {
@@ -167,14 +167,14 @@
   font-size: 0.75rem;
   line-height: calc(4 / 3);
   letter-spacing: 0.05em;
-  color: oklch(86.9% 0.022 252.894deg);
+  color: var(--fenrir-text-slate-300);
   text-transform: uppercase;
 }
 
 .collateral-icon {
   height: 0.875rem;
   width: 0.875rem;
-  color: oklch(82.8% 0.189 84.429deg);
+  color: var(--fenrir-text-amber-400);
 }
 
 .value-display-cyan {
@@ -182,7 +182,7 @@
   font-size: 0.75rem;
   line-height: calc(4 / 3);
   font-weight: 700;
-  color: oklch(86.5% 0.127 207.078deg);
+  color: var(--fenrir-text-cyan-300);
 }
 
 .value-display-amber {
@@ -190,7 +190,7 @@
   font-size: 0.75rem;
   line-height: calc(4 / 3);
   font-weight: 700;
-  color: oklch(87.9% 0.169 91.605deg);
+  color: var(--fenrir-text-amber-300);
 }
 
 .input-wrapper {
@@ -210,7 +210,7 @@
 
 .volume-input:focus {
   outline: none;
-  border-color: rgb(6 182 212) !important;
+  border-color: var(--fenrir-border-cyan-500-srgb) !important;
   box-shadow: 0 0 0 1px rgb(6 182 212);
 }
 
@@ -226,7 +226,7 @@
 
 .collateral-input:focus {
   outline: none;
-  border-color: rgb(245 158 11) !important;
+  border-color: var(--fenrir-border-amber-500-srgb) !important;
   box-shadow: 0 0 0 1px rgb(245 158 11);
 }
 
@@ -267,16 +267,16 @@
   justify-content: space-between;
   font-family: var(--font-mono);
   font-size: var(--aa-font-size);
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 .capacity-overload {
   font-weight: 700;
-  color: oklch(70.4% 0.191 22.216deg);
+  color: var(--fenrir-text-red-400);
 }
 
 .capacity-normal {
-  color: oklch(86.9% 0.022 252.894deg);
+  color: var(--fenrir-text-slate-300);
 }
 
 .capacity-track {
@@ -284,7 +284,7 @@
   width: 100%;
   overflow: hidden;
   border-radius: 9999px;
-  background-color: oklch(27.9% 0.041 260.031deg);
+  background-color: var(--fenrir-bg-slate-800);
 }
 
 .capacity-fill {
@@ -310,7 +310,7 @@
   margin-top: 0.25rem;
   font-family: var(--font-mono);
   font-size: var(--aa-font-size);
-  color: oklch(70.4% 0.191 22.216deg);
+  color: var(--fenrir-text-red-400);
 }
 
 .quick-increment-container {
@@ -331,21 +331,21 @@
   transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
-  background-color: rgb(30 41 59) !important;
-  border: 1px solid rgb(51 65 85) !important;
+  background-color: var(--fenrir-bg-slate-800-srgb) !important;
+  border: 1px solid var(--fenrir-border-slate-700-srgb) !important;
 
-  --bs-btn-border-color: rgb(51 65 85) !important;
+  --bs-btn-border-color: var(--fenrir-border-slate-700-srgb) !important;
 
-  color: rgb(203 213 225) !important;
+  color: var(--fenrir-text-slate-300-srgb) !important;
 }
 
 .quick-increment-btn:hover {
-  background-color: rgb(51 65 85) !important;
-  border-color: rgb(6 182 212 / 60%) !important;
+  background-color: var(--fenrir-bg-slate-700-srgb) !important;
+  border-color: color-mix(in srgb, var(--fenrir-border-cyan-500-srgb) 60%, transparent) !important;
 
-  --bs-btn-border-color: rgb(6 182 212 / 60%) !important;
+  --bs-btn-border-color: color-mix(in srgb, var(--fenrir-border-cyan-500-srgb) 60%, transparent) !important;
 
-  color: rgb(255 255 255) !important;
+  color: var(--fenrir-text-white) !important;
 }
 
 /* Surcharges & Perks */
@@ -370,9 +370,9 @@
   align-items: center;
   justify-content: space-between;
   border-radius: 0.5rem;
-  background-color: color-mix(in oklab, oklch(20.8% 0.042 265.755deg) 60%, transparent);
+  background-color: color-mix(in oklab, var(--fenrir-bg-slate-900) 60%, transparent);
   padding: 0.75rem;
-  border: 1px solid rgb(6 182 212 / 50%);
+  border: 1px solid var(--fenrir-border-panel);
 }
 
 .perk-info {
@@ -389,22 +389,22 @@
 .perk-icon-amber-active {
   border-style: solid;
   border-width: 1px;
-  border-color: color-mix(in oklab, oklch(76.9% 0.188 70.08deg) 30%, transparent);
+  border-color: color-mix(in oklab, var(--fenrir-border-amber-500) 30%, transparent);
   background-color: color-mix(in oklab, oklch(76.9% 0.188 70.08deg) 20%, transparent);
-  color: oklch(87.9% 0.169 91.605deg);
+  color: var(--fenrir-text-amber-300);
 }
 
 .perk-icon-emerald-active {
   border-style: solid;
   border-width: 1px;
-  border-color: color-mix(in oklab, oklch(69.6% 0.17 162.48deg) 30%, transparent);
+  border-color: color-mix(in oklab, var(--fenrir-border-emerald-500) 30%, transparent);
   background-color: color-mix(in oklab, oklch(69.6% 0.17 162.48deg) 20%, transparent);
-  color: oklch(84.5% 0.143 164.978deg);
+  color: var(--fenrir-text-emerald-300);
 }
 
 .perk-icon-inactive {
-  background-color: oklch(27.9% 0.041 260.031deg);
-  color: oklch(70.4% 0.04 256.788deg);
+  background-color: var(--fenrir-bg-slate-800);
+  color: var(--fenrir-text-slate-400);
 }
 
 .perk-icon {
@@ -417,12 +417,12 @@
   font-size: 0.75rem;
   line-height: calc(4 / 3);
   font-weight: 600;
-  color: rgb(255 255 255);
+  color: var(--fenrir-text-white);
 }
 
 .perk-subtitle {
   font-size: var(--aa-font-size);
-  color: oklch(70.4% 0.04 256.788deg);
+  color: var(--fenrir-text-slate-400);
 }
 
 .check-amber {
@@ -449,21 +449,21 @@
   align-items: center;
   gap: 0.375rem;
   border-radius: 0.5rem;
-  border-color: oklch(37.2% 0.044 257.287deg) !important;
-  background-color: oklch(20.8% 0.042 265.755deg) !important;
+  border-color: var(--fenrir-border-slate-700) !important;
+  background-color: var(--fenrir-bg-slate-900) !important;
   padding-block: 0.375rem;
   font-size: 0.75rem;
   line-height: calc(4 / 3);
   font-weight: 600;
-  color: oklch(86.5% 0.127 207.078deg) !important;
+  color: var(--fenrir-text-cyan-300) !important;
   transition-property: all;
   transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   transition-duration: 150ms;
 }
 
 .pill-btn:hover {
-  border-color: color-mix(in oklab, oklch(71.5% 0.143 215.221deg) 50%, transparent) !important;
-  background-color: oklch(27.9% 0.041 260.031deg) !important;
+  border-color: color-mix(in oklab, var(--fenrir-border-cyan-500) 50%, transparent) !important;
+  background-color: var(--fenrir-bg-slate-800) !important;
 }
 
 .pill-btn-icon {
@@ -472,31 +472,31 @@
 }
 
 .perk-card-disabled {
-  border-color: color-mix(in oklab, oklch(64.5% 0.246 16.439deg) 60%, transparent) !important;
-  background-color: color-mix(in oklab, oklch(27.1% 0.105 12.094deg) 40%, transparent) !important;
-  color: oklch(89.2% 0.058 10.001deg);
+  border-color: color-mix(in oklab, var(--fenrir-border-rose-500) 60%, transparent) !important;
+  background-color: color-mix(in oklab, var(--fenrir-bg-rose-950) 40%, transparent) !important;
+  color: var(--fenrir-text-rose-200);
 }
 
 .perk-icon-disabled {
   border-style: solid !important;
   border-width: 1px !important;
-  border-color: color-mix(in oklab, oklch(64.5% 0.246 16.439deg) 50%, transparent) !important;
-  background-color: color-mix(in oklab, oklch(41% 0.159 10.272deg) 40%, transparent) !important;
-  color: oklch(71.2% 0.194 13.428deg) !important;
+  border-color: color-mix(in oklab, var(--fenrir-border-rose-500) 50%, transparent) !important;
+  background-color: color-mix(in oklab, var(--fenrir-bg-rose-900) 40%, transparent) !important;
+  color: var(--fenrir-text-rose-400) !important;
 }
 
 .perk-title-disabled {
   font-size: 0.75rem;
   line-height: calc(4 / 3);
   font-weight: 600;
-  color: oklch(89.2% 0.058 10.001deg);
+  color: var(--fenrir-text-rose-200);
 }
 
 .perk-subtitle-disabled {
   margin-top: 0.125rem;
   font-family: var(--font-mono);
   font-size: var(--aa-font-size);
-  color: color-mix(in oklab, oklch(81% 0.117 11.638deg) 80%, transparent);
+  color: color-mix(in oklab, var(--fenrir-text-rose-300) 80%, transparent);
 }
 
 .check-disabled {
