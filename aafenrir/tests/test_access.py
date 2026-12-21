@@ -3,13 +3,13 @@
 # Standard Library
 from http import HTTPStatus
 
-# Third Party
-from evesde_factory.allianceauth import UserFactory
-
 # Django
 from django.conf import settings
 from django.shortcuts import resolve_url
 from django.urls import resolve, reverse
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import UserFactory
 
 # AA Fenrir
 from aafenrir import urls, views

@@ -48,8 +48,8 @@ def get_cyno_coverage(system_ids: list[int], viewer: User) -> dict[int, list]:
     if not system_ids or not corptools_installed():
         return {}
 
-    # Third Party
     # pylint: disable=import-outside-toplevel
+    # Third Party
     from corptools.models import CharacterLocation
 
     if GeneralManager.has_full_access(viewer):

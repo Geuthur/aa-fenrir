@@ -9,7 +9,6 @@ from unittest.mock import MagicMock, patch
 import pook
 from aiopenapi3 import RequestError
 from celery.exceptions import Retry
-from evesde_factory.eve_sde import NPCStationFactory
 
 # Django
 from django.core.cache import cache
@@ -26,6 +25,7 @@ from esi.exceptions import (
 
 # Alliance Auth (External Libs)
 from eve_sde.models import NPCStation
+from evesde_factory.eve_sde import NPCStationFactory
 
 # AA Fenrir
 from aafenrir import tasks

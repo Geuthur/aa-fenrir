@@ -6,15 +6,17 @@ from datetime import timedelta
 # Third Party
 import factory
 import factory.django
+
+# Django
+from django.utils import timezone
+
+# Alliance Auth (External Libs)
 from evesde_factory.allianceauth import (
     BaseMetaFactory,
     EveCharacterFactory,
     EveCorporationInfoFactory,
 )
 from evesde_factory.eve_sde import SolarSystemFactory
-
-# Django
-from django.utils import timezone
 
 # AA Fenrir
 from aafenrir.helpers.choice import Status

@@ -1,13 +1,10 @@
 """Tests for the cyno coverage of route presets."""
 
 # Standard Library
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from http import HTTPStatus
 from unittest import skipUnless
 from unittest.mock import patch
-
-# Third Party
-from evesde_factory.eve_sde import SolarSystemFactory
 
 # Django
 from django.db import connection
@@ -17,6 +14,9 @@ from django.urls import reverse
 # Alliance Auth
 from allianceauth.authentication.models import Permission
 from allianceauth.groupmanagement.models import Group
+
+# Alliance Auth (External Libs)
+from evesde_factory.eve_sde import SolarSystemFactory
 
 # AA Fenrir
 from aafenrir.helpers.cyno_coverage import corptools_installed
@@ -64,7 +64,7 @@ class TestRoutePresetCoverageApi(AuthTestCase):
 
     def test_coverage_should_list_route_admin_character_in_waypoint(self):
         # Test Data
-        updated = datetime(2026, 11, 7, 12, 0, tzinfo=timezone.utc)
+        updated = datetime(2026, 11, 7, 12, 0, tzinfo=UTC)
         location = create_character_location(
             self.manager,
             self.waypoint,
