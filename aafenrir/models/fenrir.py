@@ -310,8 +310,8 @@ class Contract(models.Model):
     """An Eve Online courier contract with additional meta data"""
 
     if TYPE_CHECKING:
-        # AA Fenrir
         # pylint: disable=import-outside-toplevel
+        # AA Fenrir
         from aafenrir.models import ContractCustomerNotification
 
         aafenrir_notifications: models.QuerySet["ContractCustomerNotification"]

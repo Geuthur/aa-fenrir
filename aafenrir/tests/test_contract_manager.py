@@ -7,7 +7,6 @@ from unittest.mock import patch
 
 # Third Party
 import pook
-from evesde_factory.allianceauth import EveCharacterFactory, EveCorporationInfoFactory
 
 # Django
 from django.db import IntegrityError
@@ -16,6 +15,9 @@ from django.utils import timezone
 
 # Alliance Auth
 from esi.models import Token
+
+# Alliance Auth (External Libs)
+from evesde_factory.allianceauth import EveCharacterFactory, EveCorporationInfoFactory
 
 # AA Fenrir
 from aafenrir.helpers.choice import Status

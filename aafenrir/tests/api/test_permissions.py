@@ -9,11 +9,11 @@ import re
 from http import HTTPStatus
 from unittest.mock import patch
 
-# Third Party
-from evesde_factory.eve_sde import SolarSystemFactory
-
 # Django
 from django.urls import reverse
+
+# Alliance Auth (External Libs)
+from evesde_factory.eve_sde import SolarSystemFactory
 
 # AA Fenrir
 from aafenrir.api import api
