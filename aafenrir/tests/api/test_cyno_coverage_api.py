@@ -1,7 +1,7 @@
 """Tests for the cyno coverage of route presets."""
 
 # Standard Library
-from datetime import UTC, datetime, timezone
+from datetime import UTC, datetime
 from http import HTTPStatus
 from unittest import skipUnless
 from unittest.mock import patch
