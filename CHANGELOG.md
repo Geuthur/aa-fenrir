@@ -28,12 +28,14 @@ Section Order:
 
 <!-- Your changes go here -->
 
+## [1.2.2] - 2026-12-27
+
 ### Changed
 
-- [CHANGE] ESI compatibility date raised to `2026-11-19`
-- [CHANGE] The translation scanner strips TypeScript with Vite; the unmaintained `i18next-scanner-typescript` is removed
-- [CHANGE] CI: pull requests test the required combinations and Python 3.14 (6 jobs instead of 17); all combinations, Alliance Auth 6 and the migration check run weekly, by hand and in release pull requests
-- [CHANGE] Ruff replaces flake8, isort, black, pyupgrade, yesqa, black-disable-checker, pygrep-hooks and the pre-commit hooks `check-ast`, `debug-statements` and `check-builtin-literals`; `.flake8` and `.isort.cfg` move to `.ruff.toml`; pylint runs on all CPU cores (`--jobs=0`)
+- ESI compatibility date raised to `2026-11-19`
+- The translation scanner strips TypeScript with Vite; the unmaintained `i18next-scanner-typescript` is removed
+- CI: pull requests test the required combinations and Python 3.14 (6 jobs instead of 17); all combinations, Alliance Auth 6 and the migration check run weekly, by hand and in release pull requests
+- Ruff replaces flake8, isort, black, pyupgrade, yesqa, black-disable-checker, pygrep-hooks and the pre-commit hooks `check-ast`, `debug-statements` and `check-builtin-literals`; `.flake8` and `.isort.cfg` move to `.ruff.toml`; pylint runs on all CPU cores (`--jobs=0`)
 
 ## [1.2.1] - 2026-12-20
 
@@ -267,4 +269,5 @@ Section Order:
 [1.1.1]: https://github.com/Geuthur/aa-fenrir/compare/v1.1.0...v1.1.1 "v1.1.1"
 [1.2.0]: https://github.com/Geuthur/aa-fenrir/compare/v1.1.1...v1.2.0 "v1.2.0"
 [1.2.1]: https://github.com/Geuthur/aa-fenrir/compare/v1.2.0...v1.2.1 "v1.2.1"
-[in development]: https://github.com/Geuthur/aa-fenrir/compare/v1.2.1...HEAD "In Development"
+[1.2.2]: https://github.com/Geuthur/aa-fenrir/compare/v1.2.1...v1.2.2 "v1.2.2"
+[in development]: https://github.com/Geuthur/aa-fenrir/compare/v1.2.2...HEAD "In Development"
